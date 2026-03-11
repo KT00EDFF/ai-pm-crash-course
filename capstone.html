@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capstone: Capstone Project &mdash; AI PM Course</title>
+<style>
+  :root {
+    --bg: #f5f5f7; --surface: #ffffff; --text: #1d1d1f; --text-secondary: #6e6e73;
+    --accent: #0071e3; --accent-hover: #0077ED; --border: #d2d2d7;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: var(--bg); color: var(--text);
+    min-height: 100vh; display: flex; justify-content: center;
+    padding: 24px 16px; line-height: 1.6;
+  }
+  .container { width: 100%; max-width: 720px; }
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 32px; margin-bottom: 16px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 4px;
+    color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 500;
+    margin-bottom: 16px;
+  }
+  .back-link:hover { text-decoration: underline; }
+  .module-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 8px; }
+  h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+  h2 { font-size: 24px; font-weight: 700; margin-top: 40px; margin-bottom: 16px; color: var(--text); border-bottom: 2px solid var(--bg); padding-bottom: 8px; }
+  h3 { font-size: 19px; font-weight: 600; margin-top: 28px; margin-bottom: 10px; }
+  h4 { font-size: 16px; font-weight: 600; margin-top: 20px; margin-bottom: 8px; }
+  p { margin-bottom: 14px; font-size: 15px; line-height: 1.7; }
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+  blockquote {
+    border-left: 4px solid var(--accent); margin: 16px 0;
+    padding: 12px 16px; background: #f0f5ff; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    color: var(--text-secondary); font-style: italic;
+  }
+  blockquote p { margin-bottom: 0; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+  ul, ol { margin: 0 0 14px 24px; font-size: 15px; line-height: 1.7; }
+  li { margin-bottom: 8px; }
+  li ul, li ol { margin-top: 6px; margin-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th { background: var(--bg); font-weight: 600; text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--border); }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--bg); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .learning-objectives {
+    background: #f0f5ff; border-radius: var(--radius-sm); padding: 20px 24px;
+    margin-bottom: 24px; border-left: 4px solid var(--accent);
+  }
+  .learning-objectives h4 { margin-top: 0; color: var(--accent); }
+  .learning-objectives ul { margin-bottom: 0; }
+  .key-takeaways {
+    background: var(--bg); border-radius: var(--radius-sm); padding: 20px 24px;
+    margin-top: 32px;
+  }
+  .key-takeaways h4 { margin-top: 0; }
+  .key-takeaways ul { margin-bottom: 0; }
+  .nav-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 32px; padding-top: 24px; border-top: 2px solid var(--bg);
+  }
+  .nav-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 20px; border-radius: 980px; text-decoration: none;
+    font-size: 14px; font-weight: 600; transition: all 0.2s;
+  }
+  .nav-btn-next { background: var(--accent); color: #fff; }
+  .nav-btn-next:hover { background: var(--accent-hover); }
+  .nav-btn-prev { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+  .nav-btn-prev:hover { background: #e8e8ed; }
+  @media (max-width: 600px) {
+    body { padding: 12px 8px; }
+    .card { padding: 20px 16px; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 20px; }
+    table { font-size: 13px; display: block; overflow-x: auto; }
+    th, td { padding: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <a href="index.html" class="back-link">&larr; Back to Course</a>
+    <div class="module-label">Capstone</div>
+    <h1>Capstone Project</h1>
+
+    <div class="learning-objectives">
+      <h4>What You Will Learn</h4>
+      <ul>
+        <li>Apply the complete Four D Method to a real AI product challenge</li>
+        <li>Synthesize concepts from all 8 modules into a cohesive product plan</li>
+        <li>Produce deliverables that mirror real-world AI PM work</li>
+        <li>Practice making product decisions under realistic constraints</li>
+      </ul>
+    </div>
+
+    <hr>
+
+    <h2>Your Challenge</h2>
+
+    <p>You are a PM at a mid-size e-commerce company. Your CEO has seen what Shopify did with AutoWrite and wants &ldquo;an AI thing&rdquo; for your platform. Leadership is excited but has no specific vision. You have 4 weeks and a small cross-functional team (one designer, two engineers, one data analyst).</p>
+
+    <p>Your job: apply the Four D Method to identify, design, develop, and plan the deployment of an AI-powered feature for your platform. This capstone mirrors the real-world AI PM workflow &mdash; from ambiguous mandate to concrete product plan.</p>
+
+    <h2>Phase 1: Discovery</h2>
+
+    <h3>Deliverable: AI Opportunity Assessment</h3>
+
+    <p>Using the frameworks from Module 4, produce a document that includes:</p>
+
+    <ol>
+      <li><strong>UX Map</strong> &mdash; Pick your primary persona and map their journey through 3-5 stages. List activities at each stage. Identify at least 5 pain points with supporting evidence (even hypothetical data is fine for this exercise).</li>
+      <li><strong>Pain Point Evaluation</strong> &mdash; Score each pain point on the 5-question framework (Magnitude, Frequency, Severity, Competition, Contrast). Rank them by total opportunity score.</li>
+      <li><strong>AI Pattern Match</strong> &mdash; For your top 3 pain points, identify which of the 5 AI-suitable patterns apply (Translation, Scaling, Consistency, Expertise, Combination). Explain why.</li>
+      <li><strong>Diverge-Converge Results</strong> &mdash; Generate at least 8 potential AI solutions (diverge). Then score each on Impact (1-10) and Technical Feasibility (1-10) (converge). Plot on a 2x2 matrix. Select your top candidate.</li>
+      <li><strong>Intelligence Feasibility Check</strong> &mdash; For your selected solution, explain: Is this task LLM-native? Is &ldquo;good enough&rdquo; acceptable? What data does the AI need? Can you prototype this with a prompt?</li>
+    </ol>
+
+    <h2>Phase 2: Design</h2>
+
+    <h3>Deliverable: AI Product Design Specification</h3>
+
+    <p>Using the frameworks from Module 5, produce:</p>
+
+    <ol>
+      <li><strong>Overton Window Definition</strong> &mdash; What will your AI do? What will it explicitly NOT do? Define at least 3 &ldquo;inside the window&rdquo; capabilities and 3 &ldquo;outside the window&rdquo; boundaries with justification for each.</li>
+      <li><strong>Three P Analysis</strong> &mdash; Prioritization: rank your AI capabilities by user value and technical readiness. Placement: where in the existing UX will AI appear? Prominence: how visible/dominant will the AI interaction be?</li>
+      <li><strong>Human Review Loop Design</strong> &mdash; How will users interact with AI output? Map the Approve / Suggest Edits / Regenerate / Manual Fallback flow for your feature.</li>
+      <li><strong>Data Hierarchy</strong> &mdash; Identify your catalog-wide data (system prompt), per-item data (user prompt), and user-configurable parameters.</li>
+      <li><strong>Prompt Draft</strong> &mdash; Write a first-draft prompt using the 7-component anatomy: Voice &amp; Style, Opening, Feature Highlights, Sensory/Contextual, Format, Constraints, Available Information.</li>
+    </ol>
+
+    <h2>Phase 3: Develop</h2>
+
+    <h3>Deliverable: Evaluation Framework &amp; Prompt Iteration Plan</h3>
+
+    <p>Using the frameworks from Module 6, produce:</p>
+
+    <ol>
+      <li><strong>Eval Suite Design</strong> &mdash; Define at least 4 evaluation criteria for your AI feature. For each, specify: what it checks, whether it is a grader (pass/fail) or scorer (1-5), the passing threshold, and an example of a passing vs. failing output.</li>
+      <li><strong>Iron Triangle Decision</strong> &mdash; Where does your product sit on the Cost x Speed x Quality triangle? Which two are you optimizing for, and why? What is the consequence for the third?</li>
+      <li><strong>LLM-as-Judge Rubric</strong> &mdash; Write a judge prompt for one of your eval criteria. Include the rubric, scoring instructions, and example evaluations.</li>
+      <li><strong>Refinement Plan</strong> &mdash; Describe the prompt refinement loop you would follow. What metrics trigger a prompt revision? How will you analyze failures? How many iteration cycles do you plan before launch?</li>
+    </ol>
+
+    <h2>Phase 4: Deploy</h2>
+
+    <h3>Deliverable: Launch Plan</h3>
+
+    <p>Using the frameworks from Module 7, produce:</p>
+
+    <ol>
+      <li><strong>System Architecture Decision</strong> &mdash; Is your feature an Assistant, Agent, or Orchestration system? Justify your choice using the three-level framework.</li>
+      <li><strong>Rollout Strategy</strong> &mdash; Choose Pilot, Staged, or Full Release. Define the criteria for each stage (if staged). Explain why this strategy matches your feature&rsquo;s risk profile.</li>
+      <li><strong>Success Metrics</strong> &mdash; Define both business metrics (adoption, retention, conversion) and AI metrics (accuracy, hallucination rate, latency). Set specific targets for each.</li>
+      <li><strong>Kill Switch Criteria</strong> &mdash; Define at least 3 specific, measurable thresholds that would trigger automatic rollback.</li>
+      <li><strong>Monitoring Plan</strong> &mdash; What dashboards do you need? What alerts do you set? Who owns feedback review? What is the scheduled review cadence?</li>
+    </ol>
+
+    <h2>Final Deliverable: The AI PRD</h2>
+
+    <p>Combine your work from all four phases into a single AI Product Requirements Document. This should be a document you could present to your leadership team and hand off to engineering. It should include:</p>
+
+    <ul>
+      <li>Executive summary (the problem, the solution, the expected impact)</li>
+      <li>Business context and goals</li>
+      <li>Problem statement with supporting evidence</li>
+      <li>AI solution approach (which of the 6 levers you are using and how)</li>
+      <li>Constraint management plan (which of the 8 constraints are relevant and how you mitigate them)</li>
+      <li>UX design including human review loop</li>
+      <li>Prompt architecture (data hierarchy + prompt anatomy)</li>
+      <li>Evaluation framework with specific criteria and thresholds</li>
+      <li>Launch plan with rollout strategy and success metrics</li>
+      <li>Risk management including kill switch criteria</li>
+    </ul>
+
+    <h2>Evaluation Rubric</h2>
+
+    <p>Your capstone will be evaluated on these dimensions:</p>
+
+    <table>
+      <thead><tr><th>Dimension</th><th>Weight</th><th>What Great Looks Like</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Problem Selection</strong></td><td>20%</td><td>Chose a genuine, high-impact pain point with clear evidence. The problem is well-suited for AI (matches at least 2 of the 5 patterns). Intelligence feasibility is validated.</td></tr>
+        <tr><td><strong>Framework Application</strong></td><td>25%</td><td>Correctly applied frameworks from all 8 modules. Did not just name-drop concepts but demonstrated understanding through application. Levers and constraints are mapped to specific product decisions.</td></tr>
+        <tr><td><strong>Design Quality</strong></td><td>20%</td><td>Overton Window is clearly defined. UX accounts for AI uncertainty. Human review loop is thoughtful. Prompt anatomy is complete and specific. Data hierarchy is logical.</td></tr>
+        <tr><td><strong>Evaluation Rigor</strong></td><td>20%</td><td>Eval criteria are specific and measurable. Graders and scorers are appropriate. Thresholds are realistic. The refinement loop demonstrates understanding of iterative development.</td></tr>
+        <tr><td><strong>Launch Readiness</strong></td><td>15%</td><td>Rollout strategy matches risk profile. Success metrics cover both business and AI dimensions. Kill switch criteria are specific and measurable. Monitoring plan is comprehensive.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Tips for Success</h2>
+
+    <ul>
+      <li><strong>Be specific.</strong> Vague answers reveal vague understanding. Use concrete examples, specific numbers, and real product decisions. &ldquo;We will monitor quality&rdquo; is vague. &ldquo;We will run the factuality grader daily on a random sample of 100 outputs, with a threshold of 90% pass rate, alerting the PM if it drops below 85%&rdquo; is specific.</li>
+      <li><strong>Show your trade-offs.</strong> Every good product decision involves trade-offs. Do not present your choices as obvious. Explain what you considered, what you rejected, and why. The Iron Triangle should appear in multiple decisions, not just once.</li>
+      <li><strong>Reference the 8 constraints and 6 levers.</strong> These are the foundation of AI PM work. Every major decision in your capstone should connect back to which constraints you are managing and which levers you are pulling.</li>
+      <li><strong>Test your prompt.</strong> If you have access to an LLM (ChatGPT, Claude, etc.), actually test your prompt. Include a before/after showing how you iterated. Real prompt engineering is more compelling than theoretical prompt design.</li>
+    </ul>
+
+    <div class="key-takeaways">
+      <h4>Key Takeaways</h4>
+      <ul>
+        <li>The Four D Method provides a complete framework from ambiguous mandate to production-ready plan</li>
+        <li>Discovery validates the problem AND the AI opportunity before committing resources</li>
+        <li>Design addresses both the UX container and the AI brain simultaneously</li>
+        <li>Develop treats quality as an iterative process, not a one-time gate</li>
+        <li>Deploy matches rollout strategy to risk and monitors both business and AI metrics</li>
+        <li>The AI PRD synthesizes all four phases into a single actionable document</li>
+      </ul>
+    </div>
+
+    <div class="nav-footer">
+      <a href="module-8.html" class="nav-btn nav-btn-prev">&larr; Module 8</a>
+      <a href="test.html" class="nav-btn nav-btn-next">Take the Certification Test &rarr;</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

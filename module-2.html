@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2: The AI Product Stack &mdash; AI PM Course</title>
+<style>
+  :root {
+    --bg: #f5f5f7; --surface: #ffffff; --text: #1d1d1f; --text-secondary: #6e6e73;
+    --accent: #0071e3; --accent-hover: #0077ED; --border: #d2d2d7;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: var(--bg); color: var(--text);
+    min-height: 100vh; display: flex; justify-content: center;
+    padding: 24px 16px; line-height: 1.6;
+  }
+  .container { width: 100%; max-width: 720px; }
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 32px; margin-bottom: 16px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 4px;
+    color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 500;
+    margin-bottom: 16px;
+  }
+  .back-link:hover { text-decoration: underline; }
+  .module-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 8px; }
+  h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+  h2 { font-size: 24px; font-weight: 700; margin-top: 40px; margin-bottom: 16px; color: var(--text); border-bottom: 2px solid var(--bg); padding-bottom: 8px; }
+  h3 { font-size: 19px; font-weight: 600; margin-top: 28px; margin-bottom: 10px; }
+  h4 { font-size: 16px; font-weight: 600; margin-top: 20px; margin-bottom: 8px; }
+  p { margin-bottom: 14px; font-size: 15px; line-height: 1.7; }
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+  blockquote {
+    border-left: 4px solid var(--accent); margin: 16px 0;
+    padding: 12px 16px; background: #f0f5ff; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    color: var(--text-secondary); font-style: italic;
+  }
+  blockquote p { margin-bottom: 0; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+  ul, ol { margin: 0 0 14px 24px; font-size: 15px; line-height: 1.7; }
+  li { margin-bottom: 8px; }
+  li ul, li ol { margin-top: 6px; margin-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th { background: var(--bg); font-weight: 600; text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--border); }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--bg); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .learning-objectives {
+    background: #f0f5ff; border-radius: var(--radius-sm); padding: 20px 24px;
+    margin-bottom: 24px; border-left: 4px solid var(--accent);
+  }
+  .learning-objectives h4 { margin-top: 0; color: var(--accent); }
+  .learning-objectives ul { margin-bottom: 0; }
+  .key-takeaways {
+    background: var(--bg); border-radius: var(--radius-sm); padding: 20px 24px;
+    margin-top: 32px;
+  }
+  .key-takeaways h4 { margin-top: 0; }
+  .key-takeaways ul { margin-bottom: 0; }
+  .nav-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 32px; padding-top: 24px; border-top: 2px solid var(--bg);
+  }
+  .nav-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 20px; border-radius: 980px; text-decoration: none;
+    font-size: 14px; font-weight: 600; transition: all 0.2s;
+  }
+  .nav-btn-next { background: var(--accent); color: #fff; }
+  .nav-btn-next:hover { background: var(--accent-hover); }
+  .nav-btn-prev { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+  .nav-btn-prev:hover { background: #e8e8ed; }
+  @media (max-width: 600px) {
+    body { padding: 12px 8px; }
+    .card { padding: 20px 16px; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 20px; }
+    table { font-size: 13px; display: block; overflow-x: auto; }
+    th, td { padding: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <a href="index.html" class="back-link">&larr; Back to Course</a>
+    <div class="module-label">Module 2</div>
+    <h1>The AI Product Stack</h1>
+
+    <div class="learning-objectives">
+      <h4>What You Will Learn</h4>
+      <ul>
+        <li>Why technical literacy is now a PM responsibility, not just engineering's</li>
+        <li>The five types of product risk in AI, including intelligence feasibility</li>
+        <li>How LLMs are built: tokenization, pre-training, and post-training</li>
+        <li>Key technical concepts every AI PM must understand: context windows, parameters, embeddings, latency</li>
+        <li>Lever 1: Instructions and system prompts &mdash; your most accessible tool</li>
+        <li>Lever 2: Knowledge and RAG &mdash; the recommended architecture for most products</li>
+        <li>The complete RAG pipeline: parsing, chunking, embedding, indexing</li>
+        <li>RAG failure modes and how to evaluate RAG systems</li>
+      </ul>
+    </div>
+
+    <hr>
+
+    <h2>Why Technical Literacy Matters</h2>
+
+    <p>As an AI PM, you now own a new category of responsibility: <strong>intelligence feasibility</strong>. This means validating whether AI can perform a task well enough to ship. In traditional software, feasibility was entirely an engineering question. The PM defined the problem; engineers determined if it was buildable.</p>
+
+    <p>That model has changed. With LLMs, PMs can prototype with prompts. You can test whether an AI approach works before a single line of production code is written. This is enormously powerful &mdash; but it means you need enough technical understanding to make informed decisions about what AI can and cannot do.</p>
+
+    <p>You do not need to become a machine learning engineer. You need to understand the technical concepts well enough to have productive conversations with engineering, make sound product decisions, and avoid promising things that AI cannot deliver.</p>
+
+    <h2>The Product Risk Framework</h2>
+
+    <p>Traditional product development recognizes several types of risk. AI adds a critical new one. Every AI product you build must be evaluated against all five:</p>
+
+    <table>
+      <thead><tr><th>Risk</th><th>Question</th><th>Who Owns It</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Value Risk</strong></td><td>Will users actually want this?</td><td>PM (traditional)</td></tr>
+        <tr><td><strong>Usability Risk</strong></td><td>Can users figure out how to use it?</td><td>Design + PM</td></tr>
+        <tr><td><strong>Viability Risk</strong></td><td>Does the business model work? Can we sustain it economically?</td><td>PM + Business</td></tr>
+        <tr><td><strong>Intelligence Feasibility</strong></td><td>Can the AI actually perform this task well enough?</td><td>PM (NEW)</td></tr>
+        <tr><td><strong>Production Feasibility</strong></td><td>Can engineering build and scale this in production?</td><td>Engineering</td></tr>
+      </tbody>
+    </table>
+
+    <p>Intelligence feasibility is the new addition, and it belongs to the PM. Before AI, you never had to ask &ldquo;can the technology do this well enough?&rdquo; &mdash; that was always an engineering determination. Now, because PMs can prototype with prompts, you are responsible for validating that the AI approach works before committing engineering resources to build it at scale.</p>
+
+    <p>This is a significant expansion of the PM role. It means that during the Discovery phase (Module 4), you are not just validating that users want a solution &mdash; you are simultaneously validating that AI can deliver one.</p>
+
+    <h2>How LLMs Are Built</h2>
+
+    <h3>Tokenization</h3>
+
+    <p>LLMs do not process words &mdash; they process <strong>tokens</strong>. A token is a word fragment, roughly 3-4 characters on average. The word &ldquo;understanding&rdquo; might be split into &ldquo;under&rdquo; + &ldquo;stand&rdquo; + &ldquo;ing.&rdquo; Simple words like &ldquo;the&rdquo; or &ldquo;cat&rdquo; are single tokens. Complex or uncommon words get split into multiple tokens.</p>
+
+    <p>Why does this matter for PMs? Because tokens are the fundamental unit of everything in LLM economics:</p>
+    <ul>
+      <li><strong>API pricing</strong> is measured in tokens (cost per 1,000 input tokens, cost per 1,000 output tokens)</li>
+      <li><strong>Context windows</strong> are measured in tokens (how much text the model can process at once)</li>
+      <li><strong>Latency</strong> scales with tokens (more tokens = longer response time)</li>
+    </ul>
+
+    <p>When you are making product decisions about response length, context size, or cost projections, you are making decisions about tokens.</p>
+
+    <h3>Two Training Phases</h3>
+
+    <p>Every LLM goes through two distinct training phases, each producing a fundamentally different capability:</p>
+
+    <table>
+      <thead><tr><th>Phase</th><th>What Happens</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Pre-training</strong></td><td>The model processes massive amounts of text from the internet in an unsupervised way. It learns to predict the next token given all previous tokens. No human tells it what is right or wrong &mdash; it learns statistical patterns from the data itself. This phase is enormously expensive (millions of dollars in compute) and produces the model&rsquo;s base knowledge.</td><td>Foundation capabilities: broad knowledge, language understanding, and pattern recognition. But the model is unrefined &mdash; it may produce toxic content, ignore instructions, or behave unpredictably.</td></tr>
+        <tr><td><strong>Post-training</strong></td><td>Human trainers provide examples of instruction-following behavior and rate model outputs for quality. This includes RLHF (Reinforcement Learning from Human Feedback), where the model learns to produce responses that humans prefer. Think of it as teaching the model manners, helpfulness, and safety.</td><td>Aligned behavior: the model follows instructions, produces helpful responses, avoids harmful content, and behaves predictably. This is what transforms a raw language model into a useful assistant.</td></tr>
+      </tbody>
+    </table>
+
+    <p>For PMs, the key insight is that pre-training gives the model its knowledge, while post-training gives it its behavior. When your AI product behaves oddly, understanding which phase is responsible helps you diagnose the issue: is the model lacking knowledge (pre-training gap), or is it not following instructions well (post-training issue)?</p>
+
+    <h3>Key PM-Relevant Technical Concepts</h3>
+
+    <p>You do not need to understand the math, but you do need to understand these concepts well enough to make product decisions:</p>
+
+    <ul>
+      <li><strong>Context window</strong> &mdash; The maximum amount of text (measured in tokens) the model can process in a single interaction. This includes the system prompt, user message, retrieved context (RAG), conversation history, and the response itself. If you exceed the context window, information gets lost. Context window size is a key differentiator between models and directly constrains your product architecture.</li>
+      <li><strong>Parameters/weights</strong> &mdash; Billions of learned numerical values that encode the model&rsquo;s knowledge. More parameters generally means more capability but also more cost and latency. GPT-4-class models have hundreds of billions of parameters.</li>
+      <li><strong>Embeddings</strong> &mdash; Internal numerical representations that map tokens to vectors (lists of numbers). These enable the model to understand that &ldquo;king&rdquo; and &ldquo;queen&rdquo; are semantically related, even though they share no letters. Embeddings are the foundation of semantic search in RAG systems.</li>
+      <li><strong>Time-to-first-token (TTFT)</strong> &mdash; How long users wait before seeing the first word of a response. This is a critical UX metric. Users perceive 500ms TTFT very differently from 3-second TTFT, even if the total response time is similar.</li>
+      <li><strong>Throughput</strong> &mdash; Tokens generated per second after the first token. This affects the perceived &ldquo;typing speed&rdquo; of the AI and directly impacts user experience for longer responses.</li>
+    </ul>
+
+    <h2>Lever 1: Instructions &amp; System Prompts</h2>
+
+    <p>The <strong>system prompt</strong> (also called the developer prompt) is your most accessible lever for shaping AI behavior. It is a set of persistent instructions that define the AI&rsquo;s identity, rules, tone, constraints, and output format. Every interaction the user has with your AI product is shaped by the system prompt running invisibly in the background.</p>
+
+    <p><strong>Without a system prompt:</strong> The model produces unpredictable outputs with no brand voice, no guaranteed behavior, no constraints, and no consistency. It is a raw language model doing its best to be generically helpful.</p>
+
+    <p><strong>With a system prompt:</strong> You get controlled baseline behavior, reduced variance, a consistent persona, enforced output formats, and guardrails against unwanted responses.</p>
+
+    <p>Effective system prompts typically include these components:</p>
+    <ul>
+      <li><strong>Persona/role definition</strong> &mdash; Who is this AI? What is its expertise? What tone should it use?</li>
+      <li><strong>Behavioral constraints</strong> &mdash; What must it always do? What must it never do?</li>
+      <li><strong>Output format requirements</strong> &mdash; Should responses be bullet points? Paragraphs? JSON? How long?</li>
+      <li><strong>Tone and style guidelines</strong> &mdash; Professional? Casual? Technical? How should it handle uncertainty?</li>
+      <li><strong>Few-shot examples</strong> &mdash; Concrete examples of desired input/output pairs that demonstrate the exact behavior you want</li>
+    </ul>
+
+    <p>System prompts are where product strategy meets implementation. The decisions you make here &mdash; about persona, constraints, format, and tone &mdash; directly determine the user experience. We will go deeper into prompt anatomy in Module 5.</p>
+
+    <h2>Lever 2: Knowledge &amp; RAG</h2>
+
+    <p>LLMs have broad training knowledge but lack specific, proprietary, or current organizational knowledge. Your company&rsquo;s internal policies, product catalog, customer data, and domain expertise are not in the model&rsquo;s training set. This creates a fundamental gap between what the model knows and what your product needs it to know.</p>
+
+    <h3>Three Approaches to Giving AI Knowledge</h3>
+
+    <table>
+      <thead><tr><th>Approach</th><th>How It Works</th><th>Trade-off</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Prompt Stuffing</strong></td><td>Include the knowledge directly in the prompt. Copy-paste relevant information into the system prompt or user message.</td><td>Limited by the context window. Works for small amounts of static knowledge but does not scale.</td></tr>
+        <tr><td><strong>Fine-tuning</strong></td><td>Retrain the model on your specific data. The model internalizes your knowledge as part of its parameters.</td><td>Expensive to create and maintain. Hard to update (requires retraining). Inflexible. Knowledge becomes embedded and non-traceable.</td></tr>
+        <tr><td><strong>RAG (Retrieval Augmented Generation)</strong></td><td>At query time, retrieve relevant knowledge from an external database and inject it into the prompt alongside the user&rsquo;s question.</td><td>Dynamic (update knowledge without retraining), cost-effective (only retrieve what is needed per query), and traceable (you can see exactly what knowledge was used).</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>RAG is the recommended approach for most AI products.</strong> It is the most flexible, maintainable, and debuggable option. More products fail from bad knowledge architecture than from bad models &mdash; getting RAG right is often more important than choosing the best LLM.</p>
+
+    <h3>The RAG Ingestion Pipeline</h3>
+
+    <p>Before your AI can retrieve knowledge, that knowledge must be prepared. The ingestion pipeline has four steps:</p>
+
+    <ol>
+      <li><strong>Parsing</strong> &mdash; Convert source documents (PDFs, HTML pages, database records, spreadsheets) into processable text. This seems simple but is often the hardest step. PDF parsing in particular is notoriously unreliable &mdash; tables, images, multi-column layouts, and headers all create challenges.</li>
+      <li><strong>Chunking</strong> &mdash; Break the parsed text into smaller, meaningful pieces. You cannot feed an entire 200-page document into a prompt. You need to break it into chunks that are small enough to retrieve precisely but large enough to preserve meaning.</li>
+      <li><strong>Embedding</strong> &mdash; Convert each text chunk into a vector (a list of numbers) that represents its semantic meaning. This is done using an embedding model. Similar meanings produce similar vectors, enabling semantic search (finding content by meaning rather than exact keywords).</li>
+      <li><strong>Indexing</strong> &mdash; Organize the embeddings in a vector database optimized for fast similarity search. When a user asks a question, their question is also embedded, and the system finds the chunks whose vectors are most similar.</li>
+    </ol>
+
+    <h3>Chunking Strategies</h3>
+
+    <p>Chunking is one of the most impactful engineering decisions in a RAG system, and PMs should understand the trade-offs:</p>
+
+    <table>
+      <thead><tr><th>Strategy</th><th>How It Works</th><th>Best For</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Fixed-size</strong></td><td>Split text at consistent character or token counts (e.g., every 500 tokens)</td><td>Simple implementation; good starting point</td></tr>
+        <tr><td><strong>Semantic</strong></td><td>Group text by meaning boundaries, using embedding similarity to detect topic shifts</td><td>Better retrieval quality; respects conceptual boundaries</td></tr>
+        <tr><td><strong>Structural</strong></td><td>Use the document&rsquo;s own structure (headers, sections, paragraphs) as chunk boundaries</td><td>Well-structured documents like documentation or knowledge bases</td></tr>
+        <tr><td><strong>Overlapping</strong></td><td>Chunks share content at their boundaries (e.g., last 50 tokens of chunk 1 = first 50 tokens of chunk 2)</td><td>Preserving ideas that span chunk boundaries</td></tr>
+        <tr><td><strong>Parent-Child</strong></td><td>Use small chunks for precise retrieval, but when retrieved, return the larger parent chunk for context</td><td>Getting both retrieval precision and contextual completeness</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>The key trade-off:</strong> Smaller chunks give you more precision in retrieval (you find exactly the right piece) but less context (the chunk may lack surrounding information needed to understand it). Larger chunks give you more context but less precision (you may retrieve a lot of irrelevant content alongside the relevant part). This is an engineering decision with direct product implications &mdash; getting it wrong degrades answer quality.</p>
+
+    <h3>RAG Failure Modes</h3>
+
+    <p>RAG systems can fail at multiple levels, and understanding these failure modes is essential for debugging quality problems:</p>
+
+    <p><strong>Retrieval failures</strong> (the system finds the wrong information):</p>
+    <ul>
+      <li><strong>Missing context</strong> &mdash; The relevant knowledge exists in your database but is not retrieved. The embedding did not match, the chunk boundaries cut the information awkwardly, or the query was too different from how the information is stored.</li>
+      <li><strong>Incomplete context</strong> &mdash; Relevant information is split across multiple chunks, and only some are retrieved. The model gets a partial picture.</li>
+      <li><strong>Irrelevant context</strong> &mdash; Wrong information is retrieved, wasting precious context window space and potentially misleading the model.</li>
+    </ul>
+
+    <p><strong>Generation failures</strong> (the model misuses the retrieved information):</p>
+    <ul>
+      <li><strong>Hallucination</strong> &mdash; The model invents information not present in the retrieved context. This is the most dangerous failure because the output looks authoritative.</li>
+      <li><strong>Refusal</strong> &mdash; The model will not answer even though the retrieved context contains the answer. Often caused by overly aggressive safety constraints.</li>
+      <li><strong>Inconsistency</strong> &mdash; The model contradicts the retrieved context, producing an answer that conflicts with its own source material.</li>
+    </ul>
+
+    <p><strong>System-level failures:</strong></p>
+    <ul>
+      <li>Latency problems (retrieval adds response time), permission/access leakage (retrieving documents the user should not see), and cost explosion (retrieving too many chunks per query).</li>
+    </ul>
+
+    <h3>RAG Evaluation: Two Levels</h3>
+
+    <p>Evaluating a RAG system requires measuring quality at two distinct levels:</p>
+
+    <table>
+      <thead><tr><th>Level</th><th>Metrics</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Component-level</strong></td><td>Retrieval quality (did we find the right chunks?), faithfulness (did the model use the retrieved context?), relevance (was the retrieved content appropriate?)</td><td>Diagnose <em>where</em> things break. If retrieval is good but generation is bad, you fix the prompt. If retrieval is bad, you fix the chunking or embedding strategy.</td></tr>
+        <tr><td><strong>End-to-end</strong></td><td>Correctness (is the answer right?), completeness (did it cover everything?), hallucination rate (did it invent anything?), user satisfaction</td><td>Measure <em>whether</em> the system works from the user&rsquo;s perspective. This is what ultimately matters.</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Both levels are essential.</strong> Component metrics without end-to-end metrics miss the user&rsquo;s actual experience &mdash; retrieval might be perfect but generation might still fail. End-to-end metrics without component metrics make debugging impossible &mdash; you know the system is broken but not where or why.</p>
+
+    <div class="key-takeaways">
+      <h4>Key Takeaways</h4>
+      <ul>
+        <li>PMs now own intelligence feasibility &mdash; validating whether AI can perform well enough is your responsibility</li>
+        <li>AI products carry five types of risk: value, usability, viability, intelligence feasibility (new), and production feasibility</li>
+        <li>LLMs process tokens (word fragments), not words &mdash; tokens drive pricing, context limits, and latency</li>
+        <li>Pre-training gives models knowledge; post-training gives them behavior</li>
+        <li>System prompts are your most accessible lever for shaping AI behavior</li>
+        <li>RAG is the recommended knowledge architecture: dynamic, cost-effective, and traceable</li>
+        <li>The RAG pipeline has four steps: parsing, chunking, embedding, indexing</li>
+        <li>Chunking involves a precision vs. context trade-off that directly impacts product quality</li>
+        <li>RAG can fail at retrieval, generation, or system level &mdash; evaluate at both component and end-to-end levels</li>
+      </ul>
+    </div>
+
+    <div class="nav-footer">
+      <a href="module-1.html" class="nav-btn nav-btn-prev">&larr; Module 1</a>
+      <a href="module-3.html" class="nav-btn nav-btn-next">Module 3: Building LLM Products &rarr;</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1: The AI Paradigm Shift &mdash; AI PM Course</title>
+<style>
+  :root {
+    --bg: #f5f5f7; --surface: #ffffff; --text: #1d1d1f; --text-secondary: #6e6e73;
+    --accent: #0071e3; --accent-hover: #0077ED; --border: #d2d2d7;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: var(--bg); color: var(--text);
+    min-height: 100vh; display: flex; justify-content: center;
+    padding: 24px 16px; line-height: 1.6;
+  }
+  .container { width: 100%; max-width: 720px; }
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 32px; margin-bottom: 16px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 4px;
+    color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 500;
+    margin-bottom: 16px;
+  }
+  .back-link:hover { text-decoration: underline; }
+  .module-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 8px; }
+  h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+  h2 { font-size: 24px; font-weight: 700; margin-top: 40px; margin-bottom: 16px; color: var(--text); border-bottom: 2px solid var(--bg); padding-bottom: 8px; }
+  h3 { font-size: 19px; font-weight: 600; margin-top: 28px; margin-bottom: 10px; }
+  h4 { font-size: 16px; font-weight: 600; margin-top: 20px; margin-bottom: 8px; }
+  p { margin-bottom: 14px; font-size: 15px; line-height: 1.7; }
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+  blockquote {
+    border-left: 4px solid var(--accent); margin: 16px 0;
+    padding: 12px 16px; background: #f0f5ff; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    color: var(--text-secondary); font-style: italic;
+  }
+  blockquote p { margin-bottom: 0; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+  ul, ol { margin: 0 0 14px 24px; font-size: 15px; line-height: 1.7; }
+  li { margin-bottom: 8px; }
+  li ul, li ol { margin-top: 6px; margin-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th { background: var(--bg); font-weight: 600; text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--border); }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--bg); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .learning-objectives {
+    background: #f0f5ff; border-radius: var(--radius-sm); padding: 20px 24px;
+    margin-bottom: 24px; border-left: 4px solid var(--accent);
+  }
+  .learning-objectives h4 { margin-top: 0; color: var(--accent); }
+  .learning-objectives ul { margin-bottom: 0; }
+  .key-takeaways {
+    background: var(--bg); border-radius: var(--radius-sm); padding: 20px 24px;
+    margin-top: 32px;
+  }
+  .key-takeaways h4 { margin-top: 0; }
+  .key-takeaways ul { margin-bottom: 0; }
+  .nav-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 32px; padding-top: 24px; border-top: 2px solid var(--bg);
+  }
+  .nav-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 20px; border-radius: 980px; text-decoration: none;
+    font-size: 14px; font-weight: 600; transition: all 0.2s;
+  }
+  .nav-btn-next { background: var(--accent); color: #fff; }
+  .nav-btn-next:hover { background: var(--accent-hover); }
+  .nav-btn-prev { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+  .nav-btn-prev:hover { background: #e8e8ed; }
+  @media (max-width: 600px) {
+    body { padding: 12px 8px; }
+    .card { padding: 20px 16px; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 20px; }
+    table { font-size: 13px; display: block; overflow-x: auto; }
+    th, td { padding: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <a href="index.html" class="back-link">&larr; Back to Course</a>
+    <div class="module-label">Module 1</div>
+    <h1>The AI Paradigm Shift</h1>
+
+    <div class="learning-objectives">
+      <h4>What You Will Learn</h4>
+      <ul>
+        <li>A practical, PM-focused definition of artificial intelligence</li>
+        <li>How AI has evolved from rule-based systems to today's LLMs</li>
+        <li>How LLMs actually work as prediction engines and why that matters for product decisions</li>
+        <li>The IPO framework for understanding every LLM interaction</li>
+        <li>Why LLMs emerged when they did (the three convergence forces)</li>
+        <li>Four dimensions of AI disruption with real-world examples</li>
+        <li>How the PM role is shifting from builder to orchestrator of intelligence</li>
+        <li>The 8 constraints and 6 levers that define AI product management</li>
+      </ul>
+    </div>
+
+    <hr>
+
+    <h2>What is AI?</h2>
+
+    <p><strong>AI is any system designed to perform tasks that mimic human intelligence.</strong></p>
+
+    <p>This definition is deliberately broad, and that is the point. As a PM, you do not need to obsess over whether something qualifies as &ldquo;true AI&rdquo; or debate the finer points of machine consciousness. What matters is whether a system can perform intelligent tasks &mdash; understanding language, recognizing patterns, making decisions, generating content &mdash; and whether that capability can solve a real user problem.</p>
+
+    <p>This outcome-focused definition keeps you grounded in what matters: not the technology itself, but what the technology <em>does</em> and whether it creates value for users and the business.</p>
+
+    <h2>The AI Family Tree</h2>
+
+    <p>AI did not spring into existence with ChatGPT. It has evolved through several generations, each building on the limitations of the last. Understanding this progression helps you appreciate what LLMs can and cannot do &mdash; and why.</p>
+
+    <table>
+      <thead><tr><th>Layer</th><th>What It Does</th><th>Limitation</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Rule-Based AI</strong></td><td>Hardcoded if/then decisions. Think 1980s chess programs: &ldquo;if opponent moves pawn to e4, respond with e5.&rdquo; Every scenario had to be manually programmed.</td><td>Cannot handle messy, unpredictable real-world problems. The rules break as soon as reality gets complicated.</td></tr>
+        <tr><td><strong>Machine Learning</strong></td><td>Instead of writing rules, you feed the system thousands of examples and let it learn patterns. Spam filters, recommendation engines, and fraud detection all use this approach.</td><td>Struggled with complex, multi-layered problems. Could learn simple patterns but not nuance.</td></tr>
+        <tr><td><strong>Neural Networks</strong></td><td>Inspired by the brain, these systems use interconnected nodes with weighted connections to recognize patterns. Each node contributes a small piece to the overall decision.</td><td>Only solved specific, contained problems. Good at one narrow task but could not generalize.</td></tr>
+        <tr><td><strong>Deep Learning</strong></td><td>Stacked layers of neural networks, where each layer detects patterns within the patterns found by the layer before it. This enabled breakthroughs in image recognition and audio.</td><td>Worked well for images and audio but struggled with language &mdash; the sequential nature of text was hard to process.</td></tr>
+        <tr><td><strong>LLMs</strong></td><td>Attention-based, multi-layer prediction engines that process and generate human language at scale. They process text in parallel (not sequentially), which was the critical architectural breakthrough.</td><td>Outputs are probabilistic and can hallucinate. They generate plausible text, not verified truth.</td></tr>
+      </tbody>
+    </table>
+
+    <p>Each generation solved the limitations of the one before it. Rule-based systems were too rigid, so we built systems that could learn. Learning systems were too shallow, so we added layers. Layered systems could not handle language, so we invented attention mechanisms. This progression matters because it tells you what LLMs are optimized for (language processing at scale) and what they are fundamentally not designed to do (guarantee factual accuracy).</p>
+
+    <h2>LLMs Are Prediction Engines</h2>
+
+    <p>This is perhaps the single most important concept in this entire course. If you internalize one thing, let it be this:</p>
+
+    <blockquote><p>LLMs do not &ldquo;know&rdquo; things. They predict the most probable next token based on patterns learned from training data.</p></blockquote>
+
+    <p>Every response an LLM generates is produced token-by-token through statistical probability. The model looks at everything that has come before &mdash; the prompt, the conversation history, the system instructions &mdash; and asks: &ldquo;What is the most likely next word (or word fragment) to appear here?&rdquo; It does this thousands of times per response.</p>
+
+    <p>This means two critical things for you as a PM:</p>
+
+    <ul>
+      <li><strong>Plausible does not equal true.</strong> An LLM can generate a beautifully written, grammatically perfect, completely confident response that is entirely wrong. The response sounds right because the model is optimized for <em>plausibility</em>, not <em>accuracy</em>.</li>
+      <li><strong>Fluent does not equal factual.</strong> Just because the output reads well does not mean it is correct. This is the fundamental trap that catches users, PMs, and executives alike.</li>
+    </ul>
+
+    <p>This probabilistic nature fundamentally changes how you build and test AI products. You cannot run a test once and trust the result. You cannot assume the same input will produce the same output. You need evaluation <em>ranges</em>, quality <em>thresholds</em>, and monitoring <em>systems</em> &mdash; concepts we will explore deeply in Modules 6 and 7.</p>
+
+    <h2>The IPO Framework</h2>
+
+    <p>Every interaction with an LLM follows the same three-stage pattern. Understanding this framework helps you reason about where problems originate and which lever to pull when things go wrong.</p>
+
+    <table>
+      <thead><tr><th>Stage</th><th>What Happens</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Input</strong></td><td>The user provides a prompt. This is the starting point for everything. The quality and structure of the input directly affects the quality of the output. Input includes not just the user&rsquo;s message but also the system prompt, any retrieved context (from RAG), and conversation history.</td></tr>
+        <tr><td><strong>Process</strong></td><td>The model runs the prompt through billions of parameters, performing pattern matching at massive scale. The model does not &ldquo;think&rdquo; &mdash; it calculates probabilities across its parameter space. This is where the model&rsquo;s training, architecture, and configuration determine what happens.</td></tr>
+        <tr><td><strong>Output</strong></td><td>Text is generated token-by-token, each token selected based on probability. The output is shaped by everything in the input stage and constrained by the model&rsquo;s capabilities. Temperature settings affect how &ldquo;creative&rdquo; vs. &ldquo;deterministic&rdquo; the output appears.</td></tr>
+      </tbody>
+    </table>
+
+    <p>When your AI product is producing bad results, the IPO framework helps you diagnose where the problem lives. Is the input poorly structured? Is the model incapable of the task (process issue)? Or is the output format wrong? Each stage has different levers you can pull.</p>
+
+    <h2>Why LLMs Emerged Now</h2>
+
+    <p>LLMs were not a sudden invention. They emerged because three forces converged simultaneously &mdash; and understanding these forces helps you anticipate where the technology is heading.</p>
+
+    <h3>1. Deep Learning Advances</h3>
+    <p>The 2017 paper <strong>&ldquo;Attention Is All You Need&rdquo;</strong> introduced the Transformer architecture. This was the critical breakthrough. Previous language models processed text sequentially &mdash; one word at a time, left to right. Transformers process text in parallel, with an &ldquo;attention mechanism&rdquo; that lets the model understand relationships between any words in a passage regardless of distance. A word at the beginning of a paragraph can directly influence the interpretation of a word at the end. This parallel processing enabled both faster training and much better understanding of context.</p>
+
+    <h3>2. Big Data</h3>
+    <p>The internet provided something no previous generation had: humanity&rsquo;s collective written output as training material. Books, articles, forums, documentation, conversations, code &mdash; all digitized and accessible. The sheer volume of available text data made it possible to train models on patterns across virtually every domain of human knowledge.</p>
+
+    <h3>3. Compute Power</h3>
+    <p>GPUs from Nvidia, AMD, and Intel enabled the massive parallel processing these models require. Training a modern LLM involves processing trillions of tokens across thousands of GPUs running simultaneously for weeks or months. This level of computation simply was not possible (or economically feasible) even a decade ago.</p>
+
+    <p>All three had to arrive at the same time. The architecture without the data would have had nothing to learn from. The data without the compute would have been unprocessable. The compute without the architecture would have had no efficient way to use it.</p>
+
+    <h2>The Four Dimensions of AI Disruption</h2>
+
+    <p>AI is not just changing technology &mdash; it is reshaping markets, businesses, products, and user expectations simultaneously. Understanding these four dimensions helps you see the full picture of disruption.</p>
+
+    <h3>Dimension 1: Market &mdash; &ldquo;Time to scale has collapsed.&rdquo;</h3>
+
+    <p>Differentiation erodes faster than ever before. Speed advantages disappear. Entry barriers fall. Switching costs drop. What used to take years to build can now be replicated in weeks.</p>
+
+    <p>The real-world casualties are already measurable:</p>
+    <ul>
+      <li><strong>Chegg</strong> &mdash; stock dropped 93%. Their homework-help business was instantly commoditized by ChatGPT.</li>
+      <li><strong>BuzzFeed</strong> &mdash; stock dropped 69%. Content generation at scale became trivially easy.</li>
+      <li><strong>Shutterstock</strong> &mdash; stock dropped 48%. AI image generation undercut their entire model.</li>
+    </ul>
+
+    <p>These are not theoretical risks. They are companies that lost the majority of their market value because AI shifted the competitive landscape underneath them.</p>
+
+    <h3>Dimension 2: Business &mdash; &ldquo;Scale is no longer proportional to headcount.&rdquo;</h3>
+
+    <p>Historically, building a large business required a large team. AI is breaking that relationship:</p>
+    <ul>
+      <li><strong>Cursor</strong> hit $100M ARR with just 20 people.</li>
+      <li><strong>Midjourney</strong> hit $200M ARR with approximately 10 people.</li>
+    </ul>
+
+    <p>The one-person billion-dollar company is becoming conceivable. When AI can handle tasks that previously required entire departments &mdash; content creation, customer support, data analysis, code generation &mdash; the relationship between headcount and output changes fundamentally.</p>
+
+    <h3>Dimension 3: Product &mdash; &ldquo;Discovery becomes the differentiator.&rdquo;</h3>
+
+    <p>When AI can build almost anything, the question shifts from <strong>&ldquo;what can we build?&rdquo;</strong> to <strong>&ldquo;what should we build?&rdquo;</strong> Basic features get commoditized instantly. If your product&rsquo;s value comes from features that an LLM can replicate, your moat evaporates. The new differentiator is unique value <em>on top</em> of AI capabilities &mdash; proprietary data, unique workflows, domain expertise, and integration depth.</p>
+
+    <h3>Dimension 4: User &mdash; &ldquo;From doing to done.&rdquo;</h3>
+
+    <p>Users no longer want to drive; they want to arrive. This is a fundamental shift in user expectations. Previously, software gave users tools and let them do the work. AI products deliver finished results.</p>
+
+    <p>Five specific expectation shifts are underway:</p>
+    <ol>
+      <li><strong>Creation to generation</strong> &mdash; users expect AI to produce drafts, not blank canvases</li>
+      <li><strong>Manual to automated</strong> &mdash; repetitive tasks should happen without user involvement</li>
+      <li><strong>Generic to personalized</strong> &mdash; one-size-fits-all is no longer acceptable</li>
+      <li><strong>Complex to simple</strong> &mdash; powerful capabilities should require no expertise to access</li>
+      <li><strong>Visualization to insights</strong> &mdash; users want answers, not dashboards</li>
+    </ol>
+
+    <h2>The PM as Orchestrator of Intelligence</h2>
+
+    <p>Everything above leads to a fundamental redefinition of the PM role. You are no longer just deciding what to build. You are deciding <strong>how AI should behave</strong>.</p>
+
+    <h3>Deterministic vs. Probabilistic</h3>
+
+    <p>Traditional software is <strong>deterministic</strong>: the same input always produces the same output. 2 + 2 always equals 4. If you click &ldquo;Submit,&rdquo; the same thing happens every time.</p>
+
+    <p>AI products are <strong>probabilistic</strong>: the same input can produce different outputs. Ask the same question twice and you may get two different answers, both valid but different. This is not a bug &mdash; it is the fundamental nature of the technology. <strong>Variability is a feature to shape, not a bug to fix.</strong></p>
+
+    <p>This shift has massive implications for how you write specs, define acceptance criteria, design tests, and set user expectations. You cannot say &ldquo;the output must be X.&rdquo; You say &ldquo;the output must be within this range of quality, measured by these criteria.&rdquo;</p>
+
+    <h3>The 8 LLM Constraints</h3>
+
+    <p>Every LLM product operates within these constraints. Understanding them is not optional &mdash; they define the boundaries of what is possible.</p>
+
+    <p><strong>Model-intrinsic constraints</strong> (built into the technology):</p>
+    <ol>
+      <li><strong>Hallucination</strong> &mdash; The model generates plausible but false information. This is the most dangerous constraint because the output looks correct.</li>
+      <li><strong>Knowledge Cutoff</strong> &mdash; The model only knows information up to its training date. It cannot access events, products, or changes that occurred after training.</li>
+      <li><strong>Context Limits</strong> &mdash; There is a maximum amount of text the model can process at once (the context window). Exceed it and the model loses information.</li>
+      <li><strong>Inconsistency</strong> &mdash; The same question can produce different answers across sessions. This makes reproducibility challenging.</li>
+      <li><strong>Reasoning Gaps</strong> &mdash; LLMs can struggle with complex logical reasoning, multi-step math, or tasks requiring genuine understanding rather than pattern matching.</li>
+      <li><strong>Safety Risks</strong> &mdash; Models can generate harmful, biased, or inappropriate content if not properly constrained.</li>
+    </ol>
+
+    <p><strong>Operational constraints</strong> (emerge in production):</p>
+    <ol start="7">
+      <li><strong>Cost &amp; Latency</strong> &mdash; Better models cost more and respond slower. Every API call has a price. Every token adds latency. These are product decisions, not just engineering concerns.</li>
+      <li><strong>Model Drift</strong> &mdash; Model providers update their models over time. An update can change behavior in ways that break your product, even if you did not change anything on your side.</li>
+    </ol>
+
+    <h3>The 6 Levers of AI PM</h3>
+
+    <p>Against those 8 constraints, you have 6 levers to shape AI behavior. These are your tools for turning a general-purpose language model into a product-specific, brand-appropriate, reliable experience.</p>
+
+    <table>
+      <thead><tr><th>Lever</th><th>What It Controls</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Instructions</strong></td><td>How the AI behaves</td><td>System prompts defining persona, tone, format, and rules</td></tr>
+        <tr><td><strong>Knowledge</strong></td><td>What the AI knows</td><td>RAG systems, context injection, document retrieval</td></tr>
+        <tr><td><strong>Memory</strong></td><td>What the AI remembers</td><td>Conversation history, user preferences, session context</td></tr>
+        <tr><td><strong>Tools</strong></td><td>What the AI can do</td><td>API integrations, function calling, external actions</td></tr>
+        <tr><td><strong>Guardrails</strong></td><td>What the AI must avoid</td><td>Content filters, topic restrictions, output validation</td></tr>
+        <tr><td><strong>Evaluation</strong></td><td>How you measure quality</td><td>Automated evals, human review, quality metrics</td></tr>
+      </tbody>
+    </table>
+
+    <blockquote><p>The PM&rsquo;s role shifts from &ldquo;what should we build?&rdquo; to &ldquo;how should AI behave?&rdquo;</p></blockquote>
+
+    <p>Each constraint maps to one or more levers. Hallucination? Apply Knowledge (give it real data), Instructions (tell it not to invent), and Guardrails (validate output). Knowledge cutoff? Apply Knowledge (RAG with current data). Cost and latency? That is a product strategy decision involving model selection, caching, and the trade-offs you will learn about in Module 6&rsquo;s Iron Triangle.</p>
+
+    <div class="key-takeaways">
+      <h4>Key Takeaways</h4>
+      <ul>
+        <li>AI is any system that performs tasks mimicking human intelligence &mdash; focus on outcomes, not technology</li>
+        <li>LLMs are prediction engines: plausible does not equal true, fluent does not equal factual</li>
+        <li>The IPO framework (Input, Process, Output) helps diagnose where problems originate</li>
+        <li>Three forces converged to create LLMs: Transformer architecture (2017), internet-scale data, and GPU compute power</li>
+        <li>AI disruption operates across four dimensions simultaneously: Market, Business, Product, and User</li>
+        <li>Probabilistic output is a feature to shape, not a bug to fix</li>
+        <li>You have 8 constraints to manage and 6 levers to shape AI behavior</li>
+        <li>The PM role has shifted from &ldquo;what to build&rdquo; to &ldquo;how AI should behave&rdquo;</li>
+      </ul>
+    </div>
+
+    <div class="nav-footer">
+      <a href="index.html" class="nav-btn nav-btn-prev">&larr; Course Home</a>
+      <a href="module-2.html" class="nav-btn nav-btn-next">Module 2: The AI Product Stack &rarr;</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

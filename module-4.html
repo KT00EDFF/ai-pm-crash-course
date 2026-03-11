@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4: Discovery Phase &mdash; AI PM Course</title>
+<style>
+  :root {
+    --bg: #f5f5f7; --surface: #ffffff; --text: #1d1d1f; --text-secondary: #6e6e73;
+    --accent: #0071e3; --accent-hover: #0077ED; --border: #d2d2d7;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: var(--bg); color: var(--text);
+    min-height: 100vh; display: flex; justify-content: center;
+    padding: 24px 16px; line-height: 1.6;
+  }
+  .container { width: 100%; max-width: 720px; }
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 32px; margin-bottom: 16px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 4px;
+    color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 500;
+    margin-bottom: 16px;
+  }
+  .back-link:hover { text-decoration: underline; }
+  .module-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 8px; }
+  h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+  h2 { font-size: 24px; font-weight: 700; margin-top: 40px; margin-bottom: 16px; color: var(--text); border-bottom: 2px solid var(--bg); padding-bottom: 8px; }
+  h3 { font-size: 19px; font-weight: 600; margin-top: 28px; margin-bottom: 10px; }
+  h4 { font-size: 16px; font-weight: 600; margin-top: 20px; margin-bottom: 8px; }
+  p { margin-bottom: 14px; font-size: 15px; line-height: 1.7; }
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+  blockquote {
+    border-left: 4px solid var(--accent); margin: 16px 0;
+    padding: 12px 16px; background: #f0f5ff; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    color: var(--text-secondary); font-style: italic;
+  }
+  blockquote p { margin-bottom: 0; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+  ul, ol { margin: 0 0 14px 24px; font-size: 15px; line-height: 1.7; }
+  li { margin-bottom: 8px; }
+  li ul, li ol { margin-top: 6px; margin-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th { background: var(--bg); font-weight: 600; text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--border); }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--bg); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .learning-objectives {
+    background: #f0f5ff; border-radius: var(--radius-sm); padding: 20px 24px;
+    margin-bottom: 24px; border-left: 4px solid var(--accent);
+  }
+  .learning-objectives h4 { margin-top: 0; color: var(--accent); }
+  .learning-objectives ul { margin-bottom: 0; }
+  .key-takeaways {
+    background: var(--bg); border-radius: var(--radius-sm); padding: 20px 24px;
+    margin-top: 32px;
+  }
+  .key-takeaways h4 { margin-top: 0; }
+  .key-takeaways ul { margin-bottom: 0; }
+  .nav-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 32px; padding-top: 24px; border-top: 2px solid var(--bg);
+  }
+  .nav-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 20px; border-radius: 980px; text-decoration: none;
+    font-size: 14px; font-weight: 600; transition: all 0.2s;
+  }
+  .nav-btn-next { background: var(--accent); color: #fff; }
+  .nav-btn-next:hover { background: var(--accent-hover); }
+  .nav-btn-prev { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+  .nav-btn-prev:hover { background: #e8e8ed; }
+  @media (max-width: 600px) {
+    body { padding: 12px 8px; }
+    .card { padding: 20px 16px; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 20px; }
+    table { font-size: 13px; display: block; overflow-x: auto; }
+    th, td { padding: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <a href="index.html" class="back-link">&larr; Back to Course</a>
+    <div class="module-label">Module 4</div>
+    <h1>Discovery Phase</h1>
+
+    <div class="learning-objectives">
+      <h4>What You Will Learn</h4>
+      <ul>
+        <li>The 5-step UX mapping process for identifying AI opportunities</li>
+        <li>How to evaluate pain points using the 5-question framework</li>
+        <li>The diverge-converge ideation pattern for generating and filtering AI ideas</li>
+        <li>Five patterns that indicate a problem is well-suited for AI</li>
+        <li>How to write an AI PRD that extends the traditional PRD with AI-specific sections</li>
+        <li>How to apply these frameworks using the Shopify AutoWrite case study</li>
+      </ul>
+    </div>
+
+    <hr>
+
+    <h2>Discovery: De-Risking Value</h2>
+
+    <p>The Discovery phase answers two fundamental questions: <strong>Is this the right problem?</strong> and <strong>Does it need AI?</strong> Many teams skip this phase, jumping straight to building because AI is exciting and the technology is accessible. This is a mistake. Building the wrong AI feature is worse than building the wrong traditional feature because AI products carry ongoing costs (API calls, monitoring, evaluation) that traditional features do not.</p>
+
+    <p>Discovery for AI products includes everything traditional Discovery covers &mdash; user research, problem validation, opportunity sizing &mdash; plus a new dimension: validating that AI can actually solve the problem well enough to ship. This is the intelligence feasibility assessment that PMs now own (Module 2).</p>
+
+    <h2>Step 1: UX Mapping (5-Step Process)</h2>
+
+    <p>UX mapping is your starting point. It creates a visual representation of the user journey that reveals where friction, pain, and opportunity exist. The process has five steps:</p>
+
+    <h3>1. Pick the Persona</h3>
+    <p>Start with your highest-value user. Do not try to map every user type simultaneously. For Shopify AutoWrite, this is the <strong>new merchant</strong> &mdash; someone setting up their first online store. They represent the highest potential for activation improvement and have the most acute pain around product descriptions.</p>
+
+    <h3>2. Break the Journey into 3-5 Stages</h3>
+    <p>Map the major phases of the user&rsquo;s experience with your product. For a Shopify merchant, this might be:</p>
+    <ol>
+      <li><strong>&ldquo;Start my store&rdquo;</strong> &mdash; Sign up, configure settings, add first products</li>
+      <li><strong>&ldquo;Run my store&rdquo;</strong> &mdash; Manage orders, handle inventory, process payments</li>
+      <li><strong>&ldquo;Grow my store&rdquo;</strong> &mdash; Marketing, analytics, optimization, expansion</li>
+    </ol>
+    <p>Keep it to 3-5 stages. More than that creates unnecessary complexity at this point.</p>
+
+    <h3>3. List Activities at Each Stage</h3>
+    <p>What does the user actually <em>do</em> at each stage? Be specific. Under &ldquo;Start my store,&rdquo; activities include: choose a theme, add product photos, <strong>write product descriptions</strong>, set prices, configure shipping, set up payments. Each activity is a potential AI opportunity.</p>
+
+    <h3>4. Identify Pain Points</h3>
+    <p>Where does friction live? Overlay quantitative data wherever possible &mdash; NPS scores, support ticket volume, drop-off rates, time-on-task metrics. The &ldquo;write product descriptions&rdquo; activity surfaces as a pain point because:</p>
+    <ul>
+      <li>High drop-off rate during product creation flow</li>
+      <li>Support tickets asking for writing help</li>
+      <li>Long time-on-task compared to other setup activities</li>
+      <li>Low NPS scores specifically around content creation</li>
+    </ul>
+
+    <h3>5. Prioritize</h3>
+    <p>You will likely identify more pain points than you can address. Use the structured evaluation framework (next section) to prioritize which ones to tackle first.</p>
+
+    <h2>Step 2: Pain Point Evaluation (5-Question Framework)</h2>
+
+    <p>Not all pain points are equal. This framework gives you a structured way to evaluate and compare them:</p>
+
+    <table>
+      <thead><tr><th>Question</th><th>What It Measures</th><th>Shopify AutoWrite Example</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Magnitude</strong></td><td>How many users are affected?</td><td>Every merchant who adds products (nearly 100% of users)</td></tr>
+        <tr><td><strong>Frequency</strong></td><td>How often does this pain occur?</td><td>Every time a product is added &mdash; high frequency for active merchants</td></tr>
+        <tr><td><strong>Severity</strong></td><td>How intense is the impact?</td><td>High &mdash; affects both activation (onboarding) and conversions (revenue)</td></tr>
+        <tr><td><strong>Competition</strong></td><td>Who else is solving this?</td><td>Generic AI writing tools exist but lack e-commerce specialization</td></tr>
+        <tr><td><strong>Contrast</strong></td><td>How different would our solution be?</td><td>Integrated into the workflow, using product data already in Shopify, optimized for e-commerce</td></tr>
+      </tbody>
+    </table>
+
+    <p>The best opportunities score high across multiple dimensions. Shopify AutoWrite scores high on magnitude (affects all merchants), frequency (every product addition), severity (impacts revenue), moderate on competition (generic tools exist), and high on contrast (deeply integrated solution).</p>
+
+    <h2>Step 3: Ideation (Diverge-Converge Pattern)</h2>
+
+    <p>Once you have identified and prioritized pain points, you need to generate potential AI solutions. The diverge-converge pattern is a two-phase process that separates creative generation from critical evaluation.</p>
+
+    <h3>Diverge: Generate Quantity Over Quality</h3>
+    <p>In this phase, no idea is too crazy, too simple, or too ambitious. No censoring, no &ldquo;that won&rsquo;t work,&rdquo; no feasibility analysis. The goal is volume. Capture every idea. For the product description pain point, divergent ideas might include:</p>
+    <ul>
+      <li>AI generates full descriptions from product name alone</li>
+      <li>AI suggests descriptions based on similar products in the catalog</li>
+      <li>AI rewrites merchant&rsquo;s draft to be more compelling</li>
+      <li>AI generates multiple variants for A/B testing</li>
+      <li>AI translates descriptions into multiple languages</li>
+      <li>AI creates descriptions from product photos</li>
+    </ul>
+
+    <h3>Converge: Apply Critical Thinking</h3>
+    <p>Now evaluate each idea using two criteria, each scored 1-10:</p>
+    <ul>
+      <li><strong>Impact</strong> &mdash; Business and user impact. How much would this move the needle on activation, conversions, or merchant satisfaction?</li>
+      <li><strong>Technical Feasibility</strong> &mdash; Can the LLM actually do this well? What data does it need? What accuracy is required? How many queries per day would this generate? This is where intelligence feasibility gets assessed.</li>
+    </ul>
+
+    <p>Plot ideas on a 2x2 matrix (Impact vs. Feasibility). Focus on the high-impact, high-feasibility quadrant first. Do not immediately discard high-impact, low-feasibility ideas &mdash; investigate what specific limitations are driving the low feasibility score and whether they can be mitigated.</p>
+
+    <h2>Five AI-Suitable Pain Point Patterns</h2>
+
+    <p>Through analysis of successful AI products, five patterns emerge that indicate a problem is well-suited for an AI solution:</p>
+
+    <ol>
+      <li><strong>Translation</strong> &mdash; Format conversion from one representation to another. Converting a product spec sheet into a customer-facing description. Turning meeting notes into action items. Transforming data into narrative reports. This is an LLM-native strength.</li>
+      <li><strong>Scaling</strong> &mdash; Where human processing breaks at volume. Reviewing thousands of customer support tickets. Moderating millions of user comments. Processing hundreds of applications. When the volume exceeds what humans can handle, AI can bridge the gap.</li>
+      <li><strong>Consistency</strong> &mdash; Where human variance degrades quality. Different support agents giving different answers to the same question. Different writers producing inconsistent brand voice. Different reviewers applying standards differently. AI can enforce consistency at scale.</li>
+      <li><strong>Expertise</strong> &mdash; Where expert bottlenecks slow everything down. Legal review of contracts. Medical triage. Technical troubleshooting. When you have limited experts and high demand, AI can distribute their expertise (with appropriate human oversight).</li>
+      <li><strong>Combination</strong> &mdash; The most compelling opportunities combine multiple patterns. Shopify AutoWrite combines Translation (spec to description) with Consistency (uniform brand voice) and Scaling (works for any volume of products).</li>
+    </ol>
+
+    <h2>Step 4: The AI PRD</h2>
+
+    <p>The AI Product Requirements Document extends a traditional PRD with sections specific to AI products. A traditional PRD defines what to build and why. An AI PRD also defines how the AI should behave, what can go wrong, and how you will measure quality in a probabilistic system.</p>
+
+    <p>An AI PRD should include:</p>
+
+    <ul>
+      <li><strong>Business context and goals</strong> &mdash; The same as any PRD: what problem are we solving, for whom, and what business outcomes do we expect?</li>
+      <li><strong>Problem statement and success metrics</strong> &mdash; Include both business metrics (activation rate, conversion rate) and AI metrics (accuracy, hallucination rate, latency)</li>
+      <li><strong>AI solution approach and lever configuration</strong> &mdash; Which of the 6 levers will you use? What model? What knowledge architecture (RAG, prompt stuffing, fine-tuning)?</li>
+      <li><strong>Constraints and risk management</strong> &mdash; Which of the 8 LLM constraints are most relevant? How will you mitigate them?</li>
+      <li><strong>Quality evaluation methods and failure modes</strong> &mdash; How will you measure output quality? What are the expected failure modes? What is the acceptable failure rate?</li>
+      <li><strong>Fallback strategies</strong> &mdash; What happens when the AI fails? Manual fallback? Graceful degradation? Error messaging?</li>
+    </ul>
+
+    <p>The AI PRD does not replace the traditional PRD &mdash; it extends it. Every section of a traditional PRD (user stories, acceptance criteria, technical requirements) still applies. The AI-specific sections are additions that address the unique challenges of probabilistic systems.</p>
+
+    <div class="key-takeaways">
+      <h4>Key Takeaways</h4>
+      <ul>
+        <li>Discovery validates both the problem and the AI opportunity &mdash; do not skip this phase</li>
+        <li>UX mapping follows five steps: pick persona, map stages, list activities, identify pain points, prioritize</li>
+        <li>Evaluate pain points on magnitude, frequency, severity, competition, and contrast</li>
+        <li>Diverge (generate ideas without filtering) then converge (evaluate on impact and feasibility)</li>
+        <li>Five patterns signal AI-suitable problems: translation, scaling, consistency, expertise, and combination</li>
+        <li>The AI PRD extends the traditional PRD with lever configuration, constraint management, evaluation methods, failure modes, and fallback strategies</li>
+        <li>High-impact, low-feasibility ideas deserve investigation, not immediate dismissal</li>
+      </ul>
+    </div>
+
+    <div class="nav-footer">
+      <a href="module-3.html" class="nav-btn nav-btn-prev">&larr; Module 3</a>
+      <a href="module-5.html" class="nav-btn nav-btn-next">Module 5: Design Phase &rarr;</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>
