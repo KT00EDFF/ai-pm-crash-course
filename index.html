@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Product Management Crash Course</title>
+<style>
+  :root {
+    --bg: #f5f5f7;
+    --surface: #ffffff;
+    --text: #1d1d1f;
+    --text-secondary: #6e6e73;
+    --accent: #0071e3;
+    --accent-hover: #0077ED;
+    --border: #d2d2d7;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: var(--bg); color: var(--text);
+    min-height: 100vh; display: flex; justify-content: center;
+    padding: 24px 16px; line-height: 1.6;
+  }
+  .container { width: 100%; max-width: 720px; }
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 32px; margin-bottom: 16px;
+  }
+  h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+  h2 { font-size: 24px; font-weight: 700; margin-top: 40px; margin-bottom: 16px; color: var(--text); border-bottom: 2px solid var(--bg); padding-bottom: 8px; }
+  h3 { font-size: 19px; font-weight: 600; margin-top: 28px; margin-bottom: 10px; }
+  h4 { font-size: 16px; font-weight: 600; margin-top: 20px; margin-bottom: 8px; }
+  p { margin-bottom: 12px; font-size: 15px; }
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+  code {
+    background: var(--bg); padding: 2px 6px; border-radius: 4px;
+    font-size: 14px; font-family: 'SF Mono', SFMono-Regular, Consolas, monospace;
+  }
+  blockquote {
+    border-left: 4px solid var(--accent); margin: 16px 0;
+    padding: 12px 16px; background: #f0f5ff; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    color: var(--text-secondary); font-style: italic;
+  }
+  blockquote p { margin-bottom: 0; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+  ul, ol { margin: 0 0 12px 24px; font-size: 15px; }
+  li { margin-bottom: 6px; }
+  li ul, li ol { margin-top: 6px; margin-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th { background: var(--bg); font-weight: 600; text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--border); }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--bg); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .subtitle { color: var(--text-secondary); font-size: 16px; margin-bottom: 24px; font-style: italic; }
+  .cta-container { text-align: center; margin-top: 40px; padding-top: 32px; border-top: 2px solid var(--bg); }
+  .cta-container p { color: var(--text-secondary); margin-bottom: 16px; font-size: 16px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 14px 36px; border: none; border-radius: 980px;
+    font-size: 16px; font-weight: 600; cursor: pointer;
+    transition: all 0.2s; text-decoration: none;
+    background: var(--accent); color: #fff;
+  }
+  .btn:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,113,227,0.3); }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 4px;
+    color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 500;
+    margin-bottom: 16px;
+  }
+  .back-link:hover { text-decoration: underline; }
+  @media (max-width: 600px) {
+    body { padding: 12px 8px; }
+    .card { padding: 20px 16px; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 20px; }
+    table { font-size: 13px; display: block; overflow-x: auto; }
+    th, td { padding: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <h1>AI Product Management Crash Course</h1>
+    <p class="subtitle">Condensed from the full AI PM Certification program (Modules 1&ndash;8)</p>
+
+    <hr>
+
+    <h2>Module 1: The AI Paradigm Shift</h2>
+
+    <h3>What is AI?</h3>
+    <p><strong>AI is any system designed to perform tasks that mimic human intelligence.</strong> This definition focuses on outcomes, not technology &mdash; keeping you focused on what matters as a PM.</p>
+
+    <h3>The AI Family Tree</h3>
+    <p>Each generation builds on the last:</p>
+    <table>
+      <thead><tr><th>Layer</th><th>What It Does</th><th>Limitation</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Rule-Based AI</strong></td><td>Hardcoded if/then decisions (e.g., 1980s chess programs)</td><td>Can't handle messy, unpredictable real-world problems</td></tr>
+        <tr><td><strong>Machine Learning</strong></td><td>Learns patterns from thousands of examples</td><td>Struggled with complex, multi-layered problems</td></tr>
+        <tr><td><strong>Neural Networks</strong></td><td>Weighted pattern recognition inspired by the brain</td><td>Only solved specific, contained problems</td></tr>
+        <tr><td><strong>Deep Learning</strong></td><td>Stacked neural network layers detecting patterns within patterns</td><td>Worked for images/audio but struggled with language</td></tr>
+        <tr><td><strong>LLMs</strong></td><td>Attention-based, multi-layer prediction engines</td><td>Probabilistic outputs that can hallucinate</td></tr>
+      </tbody>
+    </table>
+
+    <h3>LLMs Are Prediction Engines</h3>
+    <p><strong>Core concept:</strong> LLMs don't "know" things. They predict the most probable next token based on patterns learned from training data.</p>
+    <ul>
+      <li><strong>Plausible does not equal true.</strong> Fluent does not equal factual.</li>
+      <li>Every response is generated token-by-token through statistical probability</li>
+      <li>This probabilistic nature fundamentally changes how you build and test AI products</li>
+    </ul>
+
+    <h3>The IPO Framework</h3>
+    <table>
+      <thead><tr><th>Stage</th><th>What Happens</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Input</strong></td><td>User provides a prompt (the starting point for everything)</td></tr>
+        <tr><td><strong>Process</strong></td><td>Model runs prompt through billions of parameters, performing pattern matching at scale</td></tr>
+        <tr><td><strong>Output</strong></td><td>Text generated token-by-token, each selected based on probability</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Why LLMs Emerged Now</h3>
+    <p>Three forces converged simultaneously:</p>
+    <ol>
+      <li><strong>Deep Learning Advances</strong> &mdash; The 2017 "Attention Is All You Need" paper introduced the Transformer architecture, enabling parallel text processing and long-range context</li>
+      <li><strong>Big Data</strong> &mdash; The internet provided humanity's collective written output as training material</li>
+      <li><strong>Compute Power</strong> &mdash; GPUs from Nvidia, AMD, and Intel enabled the massive parallel processing these models require</li>
+    </ol>
+
+    <h3>The Four Dimensions of AI Disruption</h3>
+    <p><strong>Dimension 1: Market</strong> &mdash; "Time to scale has collapsed." Differentiation erodes faster, speed advantages disappear, entry barriers fall, switching accelerates. Real casualties: Chegg (-93%), BuzzFeed (-69%), Shutterstock (-48%).</p>
+    <p><strong>Dimension 2: Business</strong> &mdash; "Scale is no longer proportional to headcount." Cursor hit $100M ARR with 20 people. Midjourney hit $200M with 10. The one-person billion-dollar company is becoming possible.</p>
+    <p><strong>Dimension 3: Product</strong> &mdash; Discovery becomes the differentiator. The question shifts from "what can we build?" to "what should we build?" Basic features get commoditized; unique value on top is the moat.</p>
+    <p><strong>Dimension 4: User</strong> &mdash; "From doing to done." Users no longer want to drive; they want to arrive. Five expectation shifts: creation to generation, manual to automated, generic to personalized, complex to simple, visualization to insights.</p>
+
+    <h3>The PM as Orchestrator of Intelligence</h3>
+    <p><strong>Deterministic vs. Probabilistic:</strong> Traditional software gives the same output every time. AI products are probabilistic &mdash; the same input can produce different outputs. Variability is a feature to shape, not a bug to fix.</p>
+    <p><strong>8 LLM Constraints:</strong></p>
+    <ul>
+      <li><em>Model-intrinsic:</em> Hallucination, Knowledge Cutoff, Context Limits, Inconsistency, Reasoning Gaps, Safety Risks</li>
+      <li><em>Operational:</em> Cost &amp; Latency, Model Drift</li>
+    </ul>
+    <p><strong>6 Levers of AI PM:</strong> Instructions (how to behave), Knowledge (what to know), Memory (what to remember), Tools (what to do), Guardrails (what to avoid), Evaluation (how to measure quality)</p>
+    <blockquote><p>The PM's role shifts from "what should we build?" to "how should AI behave?"</p></blockquote>
+
+    <hr>
+
+    <h2>Module 2: The AI Product Stack</h2>
+
+    <h3>Why Technical Literacy Matters</h3>
+    <p>As an AI PM, you now own <strong>intelligence feasibility</strong> &mdash; validating whether AI can perform a task well enough. This used to be deferred entirely to engineering. Now PMs can prototype with prompts, making technical decisions part of the Discovery phase.</p>
+
+    <h3>Product Risk Framework</h3>
+    <p>AI products carry five types of risk:</p>
+    <table>
+      <thead><tr><th>Risk</th><th>Question</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Value Risk</strong></td><td>Will users want this?</td></tr>
+        <tr><td><strong>Usability Risk</strong></td><td>Can users figure it out?</td></tr>
+        <tr><td><strong>Viability Risk</strong></td><td>Does the business model work?</td></tr>
+        <tr><td><strong>Intelligence Feasibility</strong></td><td>Can the AI perform well enough? (NEW &mdash; PM owns this)</td></tr>
+        <tr><td><strong>Production Feasibility</strong></td><td>Can engineering build and scale it?</td></tr>
+      </tbody>
+    </table>
+
+    <h3>How LLMs Are Built</h3>
+    <p><strong>Tokenization:</strong> LLMs don't process words &mdash; they process tokens (word fragments). Tokens are the fundamental unit affecting API pricing, context windows, and latency.</p>
+    <p><strong>Two Training Phases:</strong></p>
+    <table>
+      <thead><tr><th>Phase</th><th>What Happens</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Pre-training</strong></td><td>Massive unsupervised learning on internet-scale data</td><td>Foundation capabilities (broad but unrefined)</td></tr>
+        <tr><td><strong>Post-training</strong></td><td>Instruction-following examples + RLHF (Reinforcement Learning from Human Feedback)</td><td>Aligned behavior (follows instructions, is helpful/safe)</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Key PM-relevant concepts:</strong></p>
+    <ul>
+      <li><strong>Context window</strong> &mdash; Maximum input length the model can process (measured in tokens); constrains what knowledge you can provide per query</li>
+      <li><strong>Parameters/weights</strong> &mdash; Billions of learned values encoding the model's knowledge</li>
+      <li><strong>Embeddings</strong> &mdash; Internal representations mapping tokens to vectors, enabling semantic understanding</li>
+      <li><strong>Time-to-first-token</strong> &mdash; Latency metric critical for user experience</li>
+      <li><strong>Throughput</strong> &mdash; Tokens per second; affects perceived responsiveness</li>
+    </ul>
+
+    <h3>Lever 1: Instructions &amp; System Prompts</h3>
+    <p>The <strong>system prompt</strong> (developer prompt) is your most accessible lever. It defines the AI's identity, rules, tone, constraints, and output format.</p>
+    <p><strong>Without a system prompt:</strong> Unpredictable outputs, no brand voice, no guaranteed behavior.<br>
+    <strong>With a system prompt:</strong> Controlled baseline behavior, reduced variance, consistent persona.</p>
+    <p>Key components of effective system prompts:</p>
+    <ul>
+      <li>Persona/role definition</li>
+      <li>Behavioral constraints</li>
+      <li>Output format requirements</li>
+      <li>Tone and style guidelines</li>
+      <li>Few-shot examples demonstrating desired behavior</li>
+    </ul>
+
+    <h3>Lever 2: Knowledge &amp; RAG (Deep Dive)</h3>
+    <p><strong>The problem:</strong> LLMs have broad training knowledge but lack specific/proprietary organizational knowledge.</p>
+    <p><strong>Three approaches to giving AI knowledge:</strong></p>
+    <table>
+      <thead><tr><th>Approach</th><th>How It Works</th><th>Trade-off</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Prompt Stuffing</strong></td><td>Include knowledge directly in the prompt</td><td>Limited by context window</td></tr>
+        <tr><td><strong>Fine-tuning</strong></td><td>Retrain model with your data</td><td>Expensive, inflexible, hard to update</td></tr>
+        <tr><td><strong>RAG (Retrieval Augmented Generation)</strong></td><td>Retrieve relevant knowledge at query time</td><td>Dynamic, cost-effective, traceable</td></tr>
+      </tbody>
+    </table>
+    <p><strong>RAG is the recommended approach for most products.</strong> More products fail from bad knowledge architecture than from bad models.</p>
+
+    <h4>RAG Ingestion Pipeline</h4>
+    <p>Four steps to make your data AI-ready:</p>
+    <ol>
+      <li><strong>Parsing</strong> &mdash; Convert documents (PDFs, HTML, databases) into processable text</li>
+      <li><strong>Chunking</strong> &mdash; Break documents into meaningful pieces</li>
+      <li><strong>Embedding</strong> &mdash; Convert text chunks into vectors (numerical representations)</li>
+      <li><strong>Indexing</strong> &mdash; Organize embeddings for fast semantic search</li>
+    </ol>
+
+    <h4>Chunking Strategies</h4>
+    <table>
+      <thead><tr><th>Strategy</th><th>How It Works</th><th>Best For</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Fixed-size</strong></td><td>Split at consistent character/token counts</td><td>Simple implementation</td></tr>
+        <tr><td><strong>Semantic</strong></td><td>Group by meaning boundaries</td><td>Better quality retrieval</td></tr>
+        <tr><td><strong>Structural</strong></td><td>Use document structure (headers, sections)</td><td>Well-structured docs</td></tr>
+        <tr><td><strong>Overlapping</strong></td><td>Chunks share content at boundaries</td><td>Ideas spanning boundaries</td></tr>
+        <tr><td><strong>Parent-Child</strong></td><td>Small chunks for retrieval, larger parent for context</td><td>Precision + context</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Key trade-off:</strong> Smaller chunks = more precision, less context. Larger chunks = more context, less precision.</p>
+
+    <h4>RAG Failure Modes</h4>
+    <p><strong>Retrieval failures:</strong></p>
+    <ul>
+      <li>Missing context &mdash; knowledge exists but isn't retrieved</li>
+      <li>Incomplete context &mdash; relevant info split across chunks</li>
+      <li>Irrelevant context &mdash; wrong information retrieved, wastes tokens</li>
+    </ul>
+    <p><strong>Generation failures:</strong></p>
+    <ul>
+      <li>Hallucination &mdash; model invents info not in retrieved context (most dangerous)</li>
+      <li>Refusal &mdash; model won't answer when it should</li>
+      <li>Inconsistency &mdash; model contradicts retrieved context</li>
+    </ul>
+    <p><strong>System-level failures:</strong></p>
+    <ul>
+      <li>Latency problems, permission/access leakage, cost explosion</li>
+    </ul>
+
+    <h4>RAG Evaluation (Two Levels)</h4>
+    <table>
+      <thead><tr><th>Level</th><th>Metrics</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Component-level</strong></td><td>Retrieval quality, faithfulness, relevance</td><td>Diagnose WHERE things break</td></tr>
+        <tr><td><strong>End-to-end</strong></td><td>Correctness, completeness, hallucination rate, user satisfaction</td><td>Measure WHETHER the system works</td></tr>
+      </tbody>
+    </table>
+    <p>Both levels are needed. Component metrics without end-to-end metrics miss the user's experience. End-to-end metrics without component metrics make debugging impossible.</p>
+
+    <hr>
+
+    <h2>Module 3: Building LLM-Powered Products</h2>
+
+    <h3>LLM Advantages Over Traditional AI</h3>
+    <ol>
+      <li><strong>Ease of integration</strong> &mdash; Pre-trained models, low barrier to prototype</li>
+      <li><strong>Generalizability</strong> &mdash; One model, many tasks across domains</li>
+      <li><strong>Cost-effective scaling</strong> &mdash; Automate complex tasks, distribute expertise</li>
+      <li><strong>Reduced need for specialists</strong> &mdash; PMs can prototype without ML engineers</li>
+    </ol>
+
+    <h3>The Four D Method</h3>
+    <p>The structured methodology for building AI products:</p>
+    <table>
+      <thead><tr><th>Phase</th><th>Goal</th><th>Key Question</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Discovery</strong></td><td>De-risk value</td><td>Is this the right problem? Does it need AI?</td></tr>
+        <tr><td><strong>Design</strong></td><td>De-risk usability</td><td>How should the experience look and feel?</td></tr>
+        <tr><td><strong>Develop</strong></td><td>De-risk feasibility</td><td>Can we build it? How do we optimize quality?</td></tr>
+        <tr><td><strong>Deploy</strong></td><td>De-risk business</td><td>How do we launch, scale, and monitor?</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Running Case Study: Shopify AutoWrite</h3>
+    <p>Used throughout the course to illustrate the 4D method:</p>
+    <ul>
+      <li><strong>Context:</strong> Shopify organized into Core, Merchant Services, and Shop groups</li>
+      <li><strong>Problem:</strong> Merchants struggle to write product descriptions &mdash; a friction point in onboarding that impacts activation and conversions</li>
+      <li><strong>Solution:</strong> AI-powered product description generation</li>
+      <li><strong>Why it's a good AI problem:</strong> Text generation from limited input is an LLM-native task; early in user journey (affects activation); high severity (affects conversions)</li>
+    </ul>
+
+    <hr>
+
+    <h2>Module 4: Discovery Phase</h2>
+
+    <h3>Step 1: UX Mapping (5-Step Process)</h3>
+    <ol>
+      <li><strong>Pick the persona</strong> &mdash; Start with the highest-value user</li>
+      <li><strong>Break the journey into 3&ndash;5 stages</strong> &mdash; e.g., "Start my store," "Run my store," "Grow my store"</li>
+      <li><strong>List activities at each stage</strong> &mdash; What does the user actually do?</li>
+      <li><strong>Identify pain points</strong> &mdash; Where does friction live? Overlay quantitative data (NPS, support tickets)</li>
+      <li><strong>Prioritize</strong> &mdash; Use structured framework or team voting</li>
+    </ol>
+
+    <h3>Step 2: Pain Point Evaluation (5-Question Framework)</h3>
+    <table>
+      <thead><tr><th>Question</th><th>What It Measures</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Magnitude</strong></td><td>How many users are affected?</td></tr>
+        <tr><td><strong>Frequency</strong></td><td>How often does this pain occur?</td></tr>
+        <tr><td><strong>Severity</strong></td><td>How intense is the emotional/practical impact?</td></tr>
+        <tr><td><strong>Competition</strong></td><td>Who else is solving this?</td></tr>
+        <tr><td><strong>Contrast</strong></td><td>How different would our solution be?</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Step 3: Ideation (Diverge-Converge Pattern)</h3>
+    <p><strong>Diverge:</strong> Generate quantity over quality. No censoring, no "that won't work." Capture every idea.</p>
+    <p><strong>Converge:</strong> Apply critical thinking with two criteria:</p>
+    <ul>
+      <li><strong>Impact</strong> &mdash; Business and user impact (scored 1&ndash;10)</li>
+      <li><strong>Technical Feasibility</strong> &mdash; LLM capabilities, data needs, accuracy requirements, volume estimates (scored 1&ndash;10)</li>
+    </ul>
+
+    <h3>Five AI-Suitable Pain Point Patterns</h3>
+    <ol>
+      <li><strong>Translation</strong> &mdash; Format conversion (e.g., spec sheet to description)</li>
+      <li><strong>Scaling</strong> &mdash; Where human processing breaks at volume</li>
+      <li><strong>Consistency</strong> &mdash; Where human variance degrades quality</li>
+      <li><strong>Expertise</strong> &mdash; Where expert bottlenecks slow everything down</li>
+      <li><strong>Combination</strong> &mdash; Compounds of the above</li>
+    </ol>
+
+    <h3>Step 4: The AI PRD</h3>
+    <p>The AI PRD extends a traditional PRD with AI-specific sections:</p>
+    <ul>
+      <li>Business context and goals</li>
+      <li>Problem statement and success metrics</li>
+      <li>AI solution approach and lever configuration</li>
+      <li>Constraints and risk management</li>
+      <li>Quality evaluation methods and failure modes</li>
+      <li>Fallback strategies for when AI fails</li>
+    </ul>
+
+    <hr>
+
+    <h2>Module 5: Design Phase</h2>
+
+    <h3>Design Means Two Things in AI</h3>
+    <p>You're designing two things simultaneously:</p>
+    <ol>
+      <li><strong>The container</strong> &mdash; User experience (UI, flows, interactions)</li>
+      <li><strong>The brain</strong> &mdash; Intelligence behavior (prompts, constraints, knowledge)</li>
+    </ol>
+
+    <h3>The Overton Window for AI</h3>
+    <p>Define what your AI <em>should</em> do vs. what it <em>can</em> do. Just because the LLM can generate anything doesn't mean it should. Constrain the solution space deliberately.</p>
+
+    <h3>Three P Framework</h3>
+    <table>
+      <thead><tr><th>Principle</th><th>Question</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Prioritization</strong></td><td>Which AI features matter most?</td></tr>
+        <tr><td><strong>Placement</strong></td><td>Where in the UX does AI appear?</td></tr>
+        <tr><td><strong>Prominence</strong></td><td>How visible/dominant is the AI interaction?</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Golden Rules of AI UX</h3>
+    <ul>
+      <li>Never force users to accept AI output as final truth</li>
+      <li>Always offer control and ability to edit</li>
+      <li>Design for wait/latency &mdash; show status ("reading documents," "analyzing data")</li>
+      <li>Show explainability &mdash; why did the AI produce this? Confidence indicators.</li>
+    </ul>
+
+    <h3>Design for Error</h3>
+    <p>AI will be wrong some percentage of the time. Your design must account for this:</p>
+    <ul>
+      <li>Human review loops (Approve / Suggest Edits / Regenerate / Manual Fallback)</li>
+      <li>RLHF signals from edits (user corrections improve the system)</li>
+      <li>Clear escalation paths when AI fails</li>
+    </ul>
+
+    <h3>Data Hierarchy Model</h3>
+    <table>
+      <thead><tr><th>Data Type</th><th>Scope</th><th>Where It Goes</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Catalog-wide</strong></td><td>Brand voice, audience, style</td><td>System prompt</td></tr>
+        <tr><td><strong>Per-product</strong></td><td>Individual item details</td><td>User prompt</td></tr>
+        <tr><td><strong>User-configurable</strong></td><td>Tone preferences, format settings</td><td>Parameter overrides</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Prompt Anatomy (7 Components)</h3>
+    <ol>
+      <li><strong>Voice &amp; Style</strong> &mdash; Brand DNA (fixed)</li>
+      <li><strong>Opening</strong> &mdash; How the output leads</li>
+      <li><strong>Feature Highlights</strong> &mdash; What to emphasize</li>
+      <li><strong>Sensory/Contextual</strong> &mdash; Reduce returns through visualization</li>
+      <li><strong>Format</strong> &mdash; Structure, word count, style</li>
+      <li><strong>Constraints</strong> &mdash; Anti-hallucination rules</li>
+      <li><strong>Available Information</strong> &mdash; Variables to inject</li>
+    </ol>
+
+    <hr>
+
+    <h2>Module 6: Develop Phase</h2>
+
+    <h3>Start Simple, Escalate Deliberately</h3>
+    <table>
+      <thead><tr><th>Technique</th><th>When to Use</th><th>Complexity</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Prompt Engineering</strong></td><td>Always start here (prompt as MVP)</td><td>Low</td></tr>
+        <tr><td><strong>RAG</strong></td><td>When model needs knowledge beyond training data</td><td>Medium</td></tr>
+        <tr><td><strong>Fine-tuning</strong></td><td>When behavior needs to be deeply customized</td><td>High</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Prompt Engineering Techniques</h3>
+    <p>Core strategies for optimizing LLM output quality:</p>
+    <ul>
+      <li>Clear role and directive definition</li>
+      <li>Explicit constraints (what to avoid, word limits, format)</li>
+      <li>Few-shot examples showing desired behavior</li>
+      <li>Chain-of-thought prompting for complex reasoning</li>
+      <li>Temperature control (lower = more focused/consistent, higher = more creative/varied)</li>
+    </ul>
+
+    <h3>The Iron Triangle of AI</h3>
+    <p><strong>Cost x Speed x Quality</strong> &mdash; You can optimize for two, but the third will suffer. This is a product decision, not just an engineering decision.</p>
+    <ul>
+      <li>Want cheap and fast? Quality drops.</li>
+      <li>Want high quality and fast? Cost increases.</li>
+      <li>Want high quality and cheap? Latency increases.</li>
+    </ul>
+
+    <h3>Evals as QA for AI</h3>
+    <p>Traditional software has unit tests. AI products have <strong>evals</strong> &mdash; systematic evaluation frameworks for probabilistic systems.</p>
+    <p><strong>Why evals are different from tests:</strong></p>
+    <ul>
+      <li>Same input does not guarantee same output</li>
+      <li>Need evaluation <em>ranges</em> and quality <em>thresholds</em>, not pass/fail</li>
+      <li>Must test across many examples, not just one</li>
+    </ul>
+    <p><strong>Two Types of Evaluation:</strong></p>
+    <table>
+      <thead><tr><th>Type</th><th>How It Works</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Graders</strong></td><td>Assign labels (pass/fail) &mdash; e.g., "Is every claim supported by the source data?"</td></tr>
+        <tr><td><strong>Scorers</strong></td><td>Assign numeric values (1&ndash;5 scale) &mdash; e.g., "Rate tone consistency from 1&ndash;5"</td></tr>
+      </tbody>
+    </table>
+
+    <h3>LLM-as-Judge Pattern</h3>
+    <p>Use a stronger model (e.g., GPT-5) to evaluate outputs from the model you're using (e.g., GPT-4.1). Smaller models generate; larger models evaluate.</p>
+
+    <h3>Eval Categories</h3>
+    <table>
+      <thead><tr><th>Eval</th><th>What It Checks</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Factuality</strong></td><td>Is every claim supported by input data?</td></tr>
+        <tr><td><strong>Hallucination</strong></td><td>Are features described that don't exist in the source?</td></tr>
+        <tr><td><strong>Tone Match</strong></td><td>Does output match the brand voice? (1&ndash;5 scale)</td></tr>
+        <tr><td><strong>Completeness</strong></td><td>Are all required attributes mentioned?</td></tr>
+        <tr><td><strong>SEO Readiness</strong></td><td>Are keywords naturally integrated?</td></tr>
+      </tbody>
+    </table>
+
+    <h3>The Prompt Refinement Loop</h3>
+    <ol>
+      <li>Generate outputs with your chosen model</li>
+      <li>Evaluate with a stronger model (or human reviewers)</li>
+      <li>Analyze failures &mdash; <strong>error analysis is the most important step</strong></li>
+      <li>Update prompts based on failure patterns</li>
+      <li>Re-evaluate and measure improvement</li>
+      <li>Repeat</li>
+    </ol>
+    <p><strong>Real example from the course:</strong> Initial prompt scored 34% on factuality. Error analysis revealed the prompt asked to "focus on silhouette" but the spec sheet had no silhouette data, causing hallucination. Adding "do not invent or infer any features" improved factuality to 71% &mdash; 2x improvement from one prompt change.</p>
+
+    <hr>
+
+    <h2>Module 7: Deploy Phase</h2>
+
+    <h3>Three Levels of AI System Complexity</h3>
+    <table>
+      <thead><tr><th>Level</th><th>What It Is</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Assistant</strong></td><td>Single-step: one input, one output</td><td>Shopify AutoWrite (product name in, description out)</td></tr>
+        <tr><td><strong>Agent</strong></td><td>Multi-step with autonomy and self-correction</td><td>Research agent that searches, synthesizes, fact-checks, and produces a report</td></tr>
+        <tr><td><strong>Orchestration</strong></td><td>System of systems coordinating multiple AI components</td><td>Customer service triage routing to specialized agents</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Key distinction:</strong> "An agent can reason about what needs to happen next." Assistants execute; agents plan and adapt.</p>
+
+    <h3>Three Orchestration Patterns</h3>
+    <table>
+      <thead><tr><th>Pattern</th><th>How It Works</th><th>Best For</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Handoffs</strong></td><td>Sequential relay &mdash; each component passes to the next</td><td>Clear linear workflows</td></tr>
+        <tr><td><strong>Nested Calls</strong></td><td>Manager delegates to multiple systems in parallel</td><td>Gathering info from multiple sources</td></tr>
+        <tr><td><strong>Manager Role</strong></td><td>Central agent strategically coordinates specialists</td><td>Complex tasks requiring dynamic strategy</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Four Pillars of Deploy</h3>
+
+    <p><strong>1. Readiness</strong></p>
+    <ul>
+      <li>Technical checklist (API scaling, rate limits)</li>
+      <li>Support and legal sign-off</li>
+      <li>Kill switch criteria defined</li>
+    </ul>
+
+    <p><strong>2. Rollout Strategy</strong></p>
+    <table>
+      <thead><tr><th>Strategy</th><th>Risk Level</th><th>When to Use</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Pilot</strong></td><td>Low</td><td>High trust needed, low volume; binding unknowns</td></tr>
+        <tr><td><strong>Staged</strong></td><td>Medium</td><td>10% &rarr; 50% &rarr; 100%; control blast radius</td></tr>
+        <tr><td><strong>Full Release</strong></td><td>High</td><td>Only with rigorous evals and rollback tools</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>3. Success Definition</strong></p>
+    <ul>
+      <li><strong>Business metrics:</strong> Adoption, retention, conversion</li>
+      <li><strong>AI metrics:</strong> Accuracy, hallucination rate, latency, reliability</li>
+      <li>You need both. Business metrics without AI metrics hide quality problems. AI metrics without business metrics miss whether users care.</li>
+    </ul>
+
+    <p><strong>4. Monitoring &amp; Feedback</strong></p>
+    <ul>
+      <li>Thumbs up/down for dataset generation</li>
+      <li>Automated alerts (latency spikes, error rate thresholds)</li>
+      <li>Assign an owner to read negative feedback</li>
+      <li>Monthly prompt reviews and eval set updates</li>
+    </ul>
+
+    <h3>Production Safety</h3>
+    <ul>
+      <li><strong>Red teaming</strong> &mdash; Try to break the model before the internet does</li>
+      <li><strong>Take-down protocol</strong> &mdash; Procedure for rogue AI behavior</li>
+      <li><strong>Kill switch criteria</strong> &mdash; e.g., "If hallucination rate hits 10%, rollback automatically"</li>
+      <li><strong>Cascading failure planning</strong> &mdash; Multi-agent systems can have chain-reaction failures</li>
+    </ul>
+
+    <h3>Four Critical Production Considerations for Multi-Agent Systems</h3>
+    <ol>
+      <li><strong>Error conditions</strong> &mdash; Cascading failures need fallback mechanisms</li>
+      <li><strong>Outage scenarios</strong> &mdash; Plan for degraded operation (slow/unavailable agents)</li>
+      <li><strong>Abuse vectors</strong> &mdash; Prompt injection across agents, unauthorized access</li>
+      <li><strong>Data collection &amp; monitoring</strong> &mdash; TPM/RPM tracking, interaction data, real-time performance</li>
+    </ol>
+
+    <hr>
+
+    <h2>Module 8: Agentic AI</h2>
+
+    <h3>What is an AI Agent?</h3>
+    <p>A system designed to autonomously perceive its environment, make decisions, and take actions to achieve specific goals. Operates independently within defined parameters.</p>
+    <blockquote><p>"While conventional AI might tell you what to do, an AI agent can actually do it, observe results, and refine its approach over time."</p></blockquote>
+
+    <h3>Assistants vs. Agents</h3>
+    <table>
+      <thead><tr><th>Dimension</th><th>Assistant</th><th>Agent</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Steps</strong></td><td>Single step</td><td>Multi-step</td></tr>
+        <tr><td><strong>Autonomy</strong></td><td>Executes what you ask</td><td>Plans, decides, adapts</td></tr>
+        <tr><td><strong>Error handling</strong></td><td>Returns output as-is</td><td>Self-corrects and retries</td></tr>
+        <tr><td><strong>Scope</strong></td><td>One focused task</td><td>Complex workflows</td></tr>
+        <tr><td><strong>Risk</strong></td><td>Lower (bounded output)</td><td>Higher (autonomous action)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>When to Use Agents vs. Assistants</h3>
+    <ul>
+      <li><strong>Use assistants</strong> for single focused tasks: generating content, answering questions, classifying input</li>
+      <li><strong>Use agents</strong> for workflows requiring multiple steps with built-in reasoning and self-correction</li>
+      <li><strong>Use orchestration</strong> when no single agent can manage the full complexity</li>
+    </ul>
+
+    <h3>Agent Implementation Challenges</h3>
+    <ul>
+      <li>Defining clear boundaries for autonomous action</li>
+      <li>Building reliable self-correction mechanisms</li>
+      <li>Managing the increased risk surface (agents can take real actions)</li>
+      <li>Monitoring and observability across multi-step workflows</li>
+      <li>Cost management (agents use more tokens through reasoning chains)</li>
+    </ul>
+
+    <hr>
+
+    <h2>The Capstone: Putting It All Together</h2>
+    <p>The capstone project applies all four D phases to a real problem:</p>
+    <table>
+      <thead><tr><th>Phase</th><th>Key Deliverable</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Discovery</strong></td><td>Validated problem statement + AI opportunity statement + prioritized pain points</td></tr>
+        <tr><td><strong>Design</strong></td><td>Target state workflow + wireframes + master prompt V1 + quality rubric</td></tr>
+        <tr><td><strong>Develop</strong></td><td>Model selection + evaluation set + tested/iterated prompts + error analysis</td></tr>
+        <tr><td><strong>Deploy</strong></td><td>Readiness checklist + rollout strategy + metrics dashboard + monitoring plan</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Five AI-Suitable Pain Point Patterns (Capstone Selection Guide)</h3>
+    <ol>
+      <li><strong>Translation pattern</strong> &mdash; Format conversion</li>
+      <li><strong>Scaling pattern</strong> &mdash; Human processing breaks at volume</li>
+      <li><strong>Consistency pattern</strong> &mdash; Human variance in outputs</li>
+      <li><strong>Expertise pattern</strong> &mdash; Expert bottlenecks</li>
+      <li><strong>Combination patterns</strong> &mdash; Compounds of the above</li>
+    </ol>
+    <p><strong>Best projects target:</strong> High-frequency + high-severity pain points (the "Goldilocks zone" of the prioritization matrix).</p>
+
+    <hr>
+
+    <h2>Quick Reference: Key Takeaways</h2>
+    <ol>
+      <li><strong>LLMs are prediction engines</strong>, not knowledge bases &mdash; they predict probable next tokens, not truth</li>
+      <li><strong>Four dimensions of disruption</strong>: Market (scale collapsed), Business (tiny teams, huge revenue), Product (discovery &gt; delivery), User (doing &rarr; done)</li>
+      <li><strong>AI doesn't replace PMs</strong> &mdash; it amplifies your impact and expands what's possible</li>
+      <li><strong>PMs now own intelligence feasibility</strong> &mdash; validating whether AI can perform well enough is a PM responsibility, not just engineering's</li>
+      <li><strong>Probabilistic =/= broken</strong> &mdash; variability is a feature to shape, not a bug to fix</li>
+      <li><strong>8 constraints to manage</strong>: hallucination, knowledge cutoff, context limits, inconsistency, reasoning gaps, safety, cost/latency, model drift</li>
+      <li><strong>6 levers to control</strong>: instructions, knowledge, memory, tools, guardrails, evaluation</li>
+      <li><strong>RAG is the knowledge architecture of choice</strong> &mdash; dynamic, cost-effective, traceable; more products fail from bad knowledge architecture than bad models</li>
+      <li><strong>The Four D Method</strong>: Discovery (de-risk value) &rarr; Design (de-risk usability) &rarr; Develop (de-risk feasibility) &rarr; Deploy (de-risk business)</li>
+      <li><strong>Start simple</strong>: Prompt engineering first, RAG if needed, fine-tuning as last resort</li>
+      <li><strong>Evals are QA for AI</strong> &mdash; systematic evaluation frameworks replace traditional pass/fail testing</li>
+      <li><strong>The Iron Triangle</strong>: Cost x Speed x Quality &mdash; pick two</li>
+      <li><strong>Design for error</strong> &mdash; AI will be wrong; build human review loops and fallback paths</li>
+      <li><strong>Three system levels</strong>: Assistant (single-step) &rarr; Agent (multi-step + reasoning) &rarr; Orchestration (system of systems)</li>
+      <li><strong>Deploy is a strategy, not an event</strong> &mdash; pilot/staged/full rollout, monitoring, kill switches, and continuous improvement</li>
+    </ol>
+
+    <div class="cta-container">
+      <p>Ready to test your knowledge?</p>
+      <a href="test.html" class="btn">Take the Test &rarr;</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>
