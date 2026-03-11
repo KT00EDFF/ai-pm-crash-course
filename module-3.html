@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3: Building LLM-Powered Products &mdash; AI PM Course</title>
+<style>
+  :root {
+    --bg: #f5f5f7; --surface: #ffffff; --text: #1d1d1f; --text-secondary: #6e6e73;
+    --accent: #0071e3; --accent-hover: #0077ED; --border: #d2d2d7;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: var(--bg); color: var(--text);
+    min-height: 100vh; display: flex; justify-content: center;
+    padding: 24px 16px; line-height: 1.6;
+  }
+  .container { width: 100%; max-width: 720px; }
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 32px; margin-bottom: 16px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 4px;
+    color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 500;
+    margin-bottom: 16px;
+  }
+  .back-link:hover { text-decoration: underline; }
+  .module-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 8px; }
+  h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+  h2 { font-size: 24px; font-weight: 700; margin-top: 40px; margin-bottom: 16px; color: var(--text); border-bottom: 2px solid var(--bg); padding-bottom: 8px; }
+  h3 { font-size: 19px; font-weight: 600; margin-top: 28px; margin-bottom: 10px; }
+  h4 { font-size: 16px; font-weight: 600; margin-top: 20px; margin-bottom: 8px; }
+  p { margin-bottom: 14px; font-size: 15px; line-height: 1.7; }
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+  blockquote {
+    border-left: 4px solid var(--accent); margin: 16px 0;
+    padding: 12px 16px; background: #f0f5ff; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    color: var(--text-secondary); font-style: italic;
+  }
+  blockquote p { margin-bottom: 0; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+  ul, ol { margin: 0 0 14px 24px; font-size: 15px; line-height: 1.7; }
+  li { margin-bottom: 8px; }
+  li ul, li ol { margin-top: 6px; margin-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th { background: var(--bg); font-weight: 600; text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--border); }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--bg); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .learning-objectives {
+    background: #f0f5ff; border-radius: var(--radius-sm); padding: 20px 24px;
+    margin-bottom: 24px; border-left: 4px solid var(--accent);
+  }
+  .learning-objectives h4 { margin-top: 0; color: var(--accent); }
+  .learning-objectives ul { margin-bottom: 0; }
+  .key-takeaways {
+    background: var(--bg); border-radius: var(--radius-sm); padding: 20px 24px;
+    margin-top: 32px;
+  }
+  .key-takeaways h4 { margin-top: 0; }
+  .key-takeaways ul { margin-bottom: 0; }
+  .nav-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 32px; padding-top: 24px; border-top: 2px solid var(--bg);
+  }
+  .nav-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 20px; border-radius: 980px; text-decoration: none;
+    font-size: 14px; font-weight: 600; transition: all 0.2s;
+  }
+  .nav-btn-next { background: var(--accent); color: #fff; }
+  .nav-btn-next:hover { background: var(--accent-hover); }
+  .nav-btn-prev { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+  .nav-btn-prev:hover { background: #e8e8ed; }
+  @media (max-width: 600px) {
+    body { padding: 12px 8px; }
+    .card { padding: 20px 16px; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 20px; }
+    table { font-size: 13px; display: block; overflow-x: auto; }
+    th, td { padding: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <a href="index.html" class="back-link">&larr; Back to Course</a>
+    <div class="module-label">Module 3</div>
+    <h1>Building LLM-Powered Products</h1>
+
+    <div class="learning-objectives">
+      <h4>What You Will Learn</h4>
+      <ul>
+        <li>Why LLMs represent a fundamental advantage over traditional AI approaches</li>
+        <li>The four key advantages that make LLMs transformative for product teams</li>
+        <li>The Four D Method: a structured methodology for building AI products</li>
+        <li>How each phase de-risks a specific type of product risk</li>
+        <li>The Shopify AutoWrite case study that grounds the rest of the course</li>
+        <li>What makes a problem well-suited for an LLM solution</li>
+      </ul>
+    </div>
+
+    <hr>
+
+    <h2>LLM Advantages Over Traditional AI</h2>
+
+    <p>Before LLMs, building an AI-powered product required a team of specialized machine learning engineers, months of data collection and model training, and deep expertise in a narrow domain. LLMs change this equation in four fundamental ways:</p>
+
+    <ol>
+      <li><strong>Ease of integration</strong> &mdash; LLMs come pre-trained and ready to use through APIs. You do not need to collect training data, build custom models, or set up ML infrastructure. The barrier to creating a working prototype has dropped from months to minutes. A PM can test an AI approach with nothing more than a well-crafted prompt.</li>
+      <li><strong>Generalizability</strong> &mdash; One model can handle many tasks across many domains. Traditional AI required building a separate model for each task (one for sentiment analysis, another for translation, another for summarization). A single LLM can do all of these and more, configured through instructions rather than retraining.</li>
+      <li><strong>Cost-effective scaling</strong> &mdash; LLMs can automate complex cognitive tasks that previously required skilled human workers. A task that took a team of writers hours to complete can be done in seconds. This does not mean replacing humans &mdash; it means extending human capabilities and handling volume that would be impossible to staff for.</li>
+      <li><strong>Reduced need for specialists</strong> &mdash; PMs can now prototype AI features without ML engineers. This is a radical shift. In the past, any AI feature required a handoff to a specialized team. Now, PMs can validate intelligence feasibility themselves during Discovery, before any engineering resources are committed.</li>
+    </ol>
+
+    <p>These advantages do not mean LLMs are the right solution for every problem. They are probabilistic systems with known constraints (Module 1). But they dramatically lower the cost and risk of exploring AI solutions, which changes how product teams should approach AI opportunities.</p>
+
+    <h2>The Four D Method</h2>
+
+    <p>The Four D Method is a structured methodology designed specifically for building AI products. It maps directly to the product risk framework from Module 2 &mdash; each phase is designed to de-risk a specific type of risk before you invest further.</p>
+
+    <table>
+      <thead><tr><th>Phase</th><th>Goal</th><th>Key Question</th><th>Risk De-risked</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Discovery</strong></td><td>Validate the problem and the AI opportunity</td><td>Is this the right problem? Does it actually need AI? Can AI solve it well enough?</td><td>Value Risk + Intelligence Feasibility</td></tr>
+        <tr><td><strong>Design</strong></td><td>Define the experience and the AI behavior</td><td>How should the experience look and feel? How should the AI behave?</td><td>Usability Risk</td></tr>
+        <tr><td><strong>Develop</strong></td><td>Build, optimize, and evaluate</td><td>Can we build it? How do we optimize quality? How do we measure success?</td><td>Production Feasibility</td></tr>
+        <tr><td><strong>Deploy</strong></td><td>Launch, monitor, and iterate</td><td>How do we roll out safely? How do we measure business impact? How do we maintain quality?</td><td>Viability Risk</td></tr>
+      </tbody>
+    </table>
+
+    <p>The phases are sequential but not strictly waterfall. You will often loop back &mdash; especially between Design and Develop, where prompt iteration is rapid and ongoing. The key discipline is not skipping phases. Teams that jump straight to Develop (building) without Discovery (validating) build the wrong thing. Teams that skip Design ship unusable experiences. Teams that skip Deploy planning launch without safety nets.</p>
+
+    <p>Each phase will be covered in its own dedicated module (Modules 4 through 7), with practical frameworks, tools, and the running case study to illustrate every concept.</p>
+
+    <h2>Running Case Study: Shopify AutoWrite</h2>
+
+    <p>Throughout the remainder of this course, we will use a single running example to ground every concept in reality. The case study is <strong>Shopify AutoWrite</strong> &mdash; an AI-powered product description generator.</p>
+
+    <h3>The Context</h3>
+    <p>Shopify is organized into three major groups: Core (platform infrastructure), Merchant Services (tools for sellers), and Shop (consumer-facing experiences). The product team within Merchant Services identified a significant friction point in the merchant onboarding journey.</p>
+
+    <h3>The Problem</h3>
+    <p>New merchants struggle to write compelling product descriptions. This is a pain point with cascading consequences:</p>
+    <ul>
+      <li>It creates friction during onboarding, which reduces <strong>activation</strong> (merchants who never finish setting up their store)</li>
+      <li>Poor descriptions reduce <strong>conversions</strong> (visitors who do not buy because the descriptions are not compelling)</li>
+      <li>Writing descriptions is time-consuming and intimidating for non-writers, especially merchants who are experts in their products but not in copywriting</li>
+    </ul>
+
+    <h3>The Solution</h3>
+    <p>AI-powered product description generation. The merchant provides basic product information (name, category, key features), and the AI generates a polished, brand-appropriate description ready to publish or edit.</p>
+
+    <h3>Why This Is a Good AI Problem</h3>
+    <p>Not every problem benefits from AI. Shopify AutoWrite is a strong AI use case for three specific reasons:</p>
+    <ol>
+      <li><strong>Text generation from limited input is an LLM-native task.</strong> This is exactly what LLMs are designed to do &mdash; take structured information and produce natural language. It plays directly to the technology&rsquo;s strengths.</li>
+      <li><strong>It is early in the user journey.</strong> The pain point occurs during onboarding, which means solving it affects activation &mdash; one of the most valuable metrics in any product. Improvements here cascade through the entire funnel.</li>
+      <li><strong>It has high severity.</strong> The impact is not trivial. Bad descriptions directly reduce conversions. This is a problem that costs merchants real money, making the value proposition clear and measurable.</li>
+    </ol>
+
+    <p>As we move through Modules 4-7, we will use Shopify AutoWrite to demonstrate each concept: how to validate it during Discovery, how to design the UX and the prompt during Design, how to build and evaluate it during Develop, and how to launch and monitor it during Deploy.</p>
+
+    <h3>Criteria for Good AI Use Cases</h3>
+
+    <p>The Shopify AutoWrite example illustrates general criteria you should apply when evaluating any AI opportunity:</p>
+
+    <ul>
+      <li><strong>Is the task LLM-native?</strong> Does it involve language understanding, generation, or transformation? LLMs excel at text &mdash; if your problem is fundamentally about text, you are working with the technology&rsquo;s strengths.</li>
+      <li><strong>Is the problem high-frequency or high-severity?</strong> AI solutions carry implementation cost and ongoing maintenance. The problem needs to be significant enough to justify the investment.</li>
+      <li><strong>Is &ldquo;good enough&rdquo; acceptable?</strong> LLMs are probabilistic. If your use case requires 100% accuracy every time with no exceptions, LLMs may not be the right tool. If 90-95% quality with human review is acceptable, LLMs can be transformative.</li>
+      <li><strong>Do you have the data?</strong> Whether through RAG or prompt context, the AI needs access to the information required to do the task. If the knowledge does not exist or cannot be made accessible, the AI cannot help.</li>
+    </ul>
+
+    <div class="key-takeaways">
+      <h4>Key Takeaways</h4>
+      <ul>
+        <li>LLMs offer four key advantages: ease of integration, generalizability, cost-effective scaling, and reduced specialist needs</li>
+        <li>The Four D Method provides a structured approach: Discovery, Design, Develop, Deploy</li>
+        <li>Each phase de-risks a specific type of product risk &mdash; do not skip phases</li>
+        <li>Shopify AutoWrite is an ideal AI use case: LLM-native task, early in user journey, high severity impact</li>
+        <li>Good AI use cases are LLM-native, high-frequency or high-severity, tolerant of probabilistic output, and data-accessible</li>
+        <li>PMs can now prototype AI solutions without engineering, fundamentally changing the Discovery process</li>
+      </ul>
+    </div>
+
+    <div class="nav-footer">
+      <a href="module-2.html" class="nav-btn nav-btn-prev">&larr; Module 2</a>
+      <a href="module-4.html" class="nav-btn nav-btn-next">Module 4: Discovery Phase &rarr;</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

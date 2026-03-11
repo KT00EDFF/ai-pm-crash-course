@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 8: Agentic AI &mdash; AI PM Course</title>
+<style>
+  :root {
+    --bg: #f5f5f7; --surface: #ffffff; --text: #1d1d1f; --text-secondary: #6e6e73;
+    --accent: #0071e3; --accent-hover: #0077ED; --border: #d2d2d7;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: var(--bg); color: var(--text);
+    min-height: 100vh; display: flex; justify-content: center;
+    padding: 24px 16px; line-height: 1.6;
+  }
+  .container { width: 100%; max-width: 720px; }
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 32px; margin-bottom: 16px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 4px;
+    color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 500;
+    margin-bottom: 16px;
+  }
+  .back-link:hover { text-decoration: underline; }
+  .module-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 8px; }
+  h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+  h2 { font-size: 24px; font-weight: 700; margin-top: 40px; margin-bottom: 16px; color: var(--text); border-bottom: 2px solid var(--bg); padding-bottom: 8px; }
+  h3 { font-size: 19px; font-weight: 600; margin-top: 28px; margin-bottom: 10px; }
+  h4 { font-size: 16px; font-weight: 600; margin-top: 20px; margin-bottom: 8px; }
+  p { margin-bottom: 14px; font-size: 15px; line-height: 1.7; }
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+  blockquote {
+    border-left: 4px solid var(--accent); margin: 16px 0;
+    padding: 12px 16px; background: #f0f5ff; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    color: var(--text-secondary); font-style: italic;
+  }
+  blockquote p { margin-bottom: 0; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+  ul, ol { margin: 0 0 14px 24px; font-size: 15px; line-height: 1.7; }
+  li { margin-bottom: 8px; }
+  li ul, li ol { margin-top: 6px; margin-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th { background: var(--bg); font-weight: 600; text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--border); }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--bg); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .learning-objectives {
+    background: #f0f5ff; border-radius: var(--radius-sm); padding: 20px 24px;
+    margin-bottom: 24px; border-left: 4px solid var(--accent);
+  }
+  .learning-objectives h4 { margin-top: 0; color: var(--accent); }
+  .learning-objectives ul { margin-bottom: 0; }
+  .key-takeaways {
+    background: var(--bg); border-radius: var(--radius-sm); padding: 20px 24px;
+    margin-top: 32px;
+  }
+  .key-takeaways h4 { margin-top: 0; }
+  .key-takeaways ul { margin-bottom: 0; }
+  .nav-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 32px; padding-top: 24px; border-top: 2px solid var(--bg);
+  }
+  .nav-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 20px; border-radius: 980px; text-decoration: none;
+    font-size: 14px; font-weight: 600; transition: all 0.2s;
+  }
+  .nav-btn-next { background: var(--accent); color: #fff; }
+  .nav-btn-next:hover { background: var(--accent-hover); }
+  .nav-btn-prev { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+  .nav-btn-prev:hover { background: #e8e8ed; }
+  @media (max-width: 600px) {
+    body { padding: 12px 8px; }
+    .card { padding: 20px 16px; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 20px; }
+    table { font-size: 13px; display: block; overflow-x: auto; }
+    th, td { padding: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <a href="index.html" class="back-link">&larr; Back to Course</a>
+    <div class="module-label">Module 8</div>
+    <h1>Agentic AI</h1>
+
+    <div class="learning-objectives">
+      <h4>What You Will Learn</h4>
+      <ul>
+        <li>What AI agents are and how they differ from conventional AI</li>
+        <li>The five dimensions that distinguish assistants from agents</li>
+        <li>When to use assistants, agents, or orchestration</li>
+        <li>Key implementation challenges for agentic AI systems</li>
+        <li>The fundamental tension between autonomy and safety in agent design</li>
+      </ul>
+    </div>
+
+    <hr>
+
+    <h2>What is an AI Agent?</h2>
+
+    <p>An AI agent is a system designed to <strong>autonomously perceive its environment, make decisions, and take actions to achieve specific goals</strong>. Unlike an assistant that responds to a single prompt with a single output, an agent operates independently within defined parameters &mdash; planning its approach, executing multiple steps, observing results, and adjusting its strategy.</p>
+
+    <blockquote><p>&ldquo;While conventional AI might tell you what to do, an AI agent can actually do it, observe results, and refine its approach over time.&rdquo;</p></blockquote>
+
+    <p>This is a fundamental shift. Traditional AI tools are reactive &mdash; they respond when asked. Agents are proactive &mdash; they take initiative within their defined scope. A conventional AI can analyze your calendar and suggest a meeting time. An AI agent can find the time, draft the invitation, send it, handle RSVPs, and reschedule if conflicts arise.</p>
+
+    <p>The implications for product management are profound. Agents can take <strong>real actions with real consequences</strong>. They can send emails, process refunds, modify databases, and interact with external systems. This dramatically increases both the value they can provide and the risk they can create.</p>
+
+    <h2>Assistants vs. Agents</h2>
+
+    <p>The distinction between assistants and agents is not binary &mdash; it is a spectrum. But understanding the key dimensions helps you make architectural decisions:</p>
+
+    <table>
+      <thead><tr><th>Dimension</th><th>Assistant</th><th>Agent</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Steps</strong></td><td>Single step. One input produces one output. The interaction is self-contained.</td><td>Multi-step. The system plans a sequence of actions, executes them, and chains results together.</td></tr>
+        <tr><td><strong>Autonomy</strong></td><td>Executes exactly what you ask. No initiative, no deviation, no independent decision-making.</td><td>Plans, decides, and adapts. Can choose between approaches, prioritize actions, and change strategy based on intermediate results.</td></tr>
+        <tr><td><strong>Error handling</strong></td><td>Returns output as-is. If the output is wrong, the user must identify the problem and provide corrected input.</td><td>Self-corrects and retries. Can evaluate its own output, detect problems, and attempt alternative approaches without user intervention.</td></tr>
+        <tr><td><strong>Scope</strong></td><td>One focused task. Generate a description, answer a question, classify an input.</td><td>Complex workflows spanning multiple tasks, data sources, and tools. Research, synthesis, verification, and reporting in a single workflow.</td></tr>
+        <tr><td><strong>Risk</strong></td><td>Lower risk. Output is bounded and contained. The worst case is a bad text response that the user can ignore.</td><td>Higher risk. Autonomous actions can have real-world consequences. A bad email sent, a wrong refund processed, or incorrect data written to production.</td></tr>
+      </tbody>
+    </table>
+
+    <p>Shopify AutoWrite is an <strong>assistant</strong>. Product information goes in, a description comes out. It does not plan, self-correct, or take autonomous actions. And for this use case, that is exactly right. Not every problem needs an agent.</p>
+
+    <h2>When to Use Each Approach</h2>
+
+    <p>Choosing between assistants, agents, and orchestration is a critical architectural decision. The right choice depends on the complexity and risk profile of the task:</p>
+
+    <h3>Use Assistants When:</h3>
+    <ul>
+      <li>The task is a single, focused operation (generate text, answer a question, classify input)</li>
+      <li>The input-output relationship is straightforward</li>
+      <li>Human review of every output is feasible</li>
+      <li>The consequences of errors are contained and reversible</li>
+      <li>Speed and cost efficiency are priorities</li>
+    </ul>
+
+    <h3>Use Agents When:</h3>
+    <ul>
+      <li>The workflow requires multiple steps with built-in reasoning between them</li>
+      <li>The system needs to adapt its approach based on intermediate results</li>
+      <li>Self-correction is valuable (the system can evaluate and improve its own work)</li>
+      <li>The task is too complex for a single prompt but too contained for full orchestration</li>
+      <li>You have strong guardrails and monitoring in place to manage autonomous behavior</li>
+    </ul>
+
+    <h3>Use Orchestration When:</h3>
+    <ul>
+      <li>No single agent can manage the full complexity of the task</li>
+      <li>Multiple specialized capabilities need to be coordinated (search + analysis + writing + verification)</li>
+      <li>Dynamic routing is needed (different types of input require different specialized handlers)</li>
+      <li>The system must handle diverse request types within a unified experience</li>
+    </ul>
+
+    <h2>Agent Implementation Challenges</h2>
+
+    <p>Building agentic AI systems introduces challenges that assistant-level products do not face. These are not theoretical concerns &mdash; they are practical problems that every agent-building team encounters:</p>
+
+    <ul>
+      <li><strong>Defining clear boundaries for autonomous action.</strong> How much should the agent be allowed to do without human approval? Too restrictive and the agent provides little value over an assistant. Too permissive and the agent becomes a liability. Finding the right boundary is a product design challenge, not a technical one.</li>
+      <li><strong>Building reliable self-correction mechanisms.</strong> Self-correction sounds great in theory. In practice, it requires the agent to accurately evaluate its own work &mdash; which means the evaluation must be more reliable than the generation. If the agent cannot tell when it has made a mistake, self-correction is useless or worse (it &ldquo;corrects&rdquo; right answers into wrong ones).</li>
+      <li><strong>Managing the increased risk surface.</strong> Agents can take real actions &mdash; send emails, process payments, modify data. Every autonomous action is a potential failure point. A bug in a text generator produces a bad paragraph. A bug in an agent can send 10,000 incorrect emails before anyone notices.</li>
+      <li><strong>Monitoring and observability across multi-step workflows.</strong> When an agent executes a 15-step workflow and produces a bad result, which step went wrong? Multi-step workflows require step-level logging, intermediate result inspection, and the ability to replay and debug individual workflow executions.</li>
+      <li><strong>Cost management.</strong> Agents use significantly more tokens than assistants because they reason through problems, evaluate intermediate results, and sometimes retry failed steps. A workflow that an assistant handles in one API call might require 10-20 calls from an agent. Token costs scale linearly with these extra calls.</li>
+    </ul>
+
+    <h2>The Autonomy-Safety Tension</h2>
+
+    <p>Agentic AI creates a fundamental tension that every PM building agent-powered products must navigate:</p>
+
+    <p><strong>More autonomy = more value but more risk.</strong> An agent that can independently research, draft, send, and follow up on customer communications is enormously valuable. But if it sends an incorrect refund amount, uses the wrong tone with a VIP customer, or leaks confidential information, the consequences are real and potentially severe.</p>
+
+    <p>This tension is not solvable &mdash; it is manageable. The tools for managing it come from throughout this course:</p>
+    <ul>
+      <li><strong>Guardrails</strong> (Module 1) &mdash; Define what the agent must never do</li>
+      <li><strong>Human-in-the-loop design</strong> (Module 5) &mdash; Require human approval for high-stakes actions</li>
+      <li><strong>Evals</strong> (Module 6) &mdash; Continuously evaluate agent output quality</li>
+      <li><strong>Kill switches</strong> (Module 7) &mdash; Automatic rollback when quality thresholds are breached</li>
+      <li><strong>Pilot rollouts</strong> (Module 7) &mdash; Start small, expand gradually based on proven reliability</li>
+    </ul>
+
+    <p>The PM&rsquo;s role is to find the right balance for each specific use case. A research assistant can operate with high autonomy (the worst case is a bad report that gets reviewed). A financial transaction agent must operate with low autonomy (every action requires confirmation). The boundary is a product decision driven by the consequences of failure.</p>
+
+    <div class="key-takeaways">
+      <h4>Key Takeaways</h4>
+      <ul>
+        <li>AI agents autonomously perceive, decide, and act &mdash; they do not just respond to prompts</li>
+        <li>Five dimensions distinguish assistants from agents: steps, autonomy, error handling, scope, and risk</li>
+        <li>Use assistants for single-step tasks, agents for multi-step workflows with reasoning, orchestration for system-of-systems complexity</li>
+        <li>Not every problem needs an agent &mdash; use the simplest approach that solves the problem</li>
+        <li>Key challenges: boundary definition, self-correction reliability, risk management, observability, and cost</li>
+        <li>More autonomy equals more value but more risk &mdash; this tension is manageable, not solvable</li>
+        <li>Match autonomy level to consequence severity: high stakes require human-in-the-loop</li>
+      </ul>
+    </div>
+
+    <div class="nav-footer">
+      <a href="module-7.html" class="nav-btn nav-btn-prev">&larr; Module 7</a>
+      <a href="capstone.html" class="nav-btn nav-btn-next">Capstone Project &rarr;</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

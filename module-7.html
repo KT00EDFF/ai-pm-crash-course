@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 7: Deploy Phase &mdash; AI PM Course</title>
+<style>
+  :root {
+    --bg: #f5f5f7; --surface: #ffffff; --text: #1d1d1f; --text-secondary: #6e6e73;
+    --accent: #0071e3; --accent-hover: #0077ED; --border: #d2d2d7;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: var(--bg); color: var(--text);
+    min-height: 100vh; display: flex; justify-content: center;
+    padding: 24px 16px; line-height: 1.6;
+  }
+  .container { width: 100%; max-width: 720px; }
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 32px; margin-bottom: 16px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 4px;
+    color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 500;
+    margin-bottom: 16px;
+  }
+  .back-link:hover { text-decoration: underline; }
+  .module-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 8px; }
+  h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+  h2 { font-size: 24px; font-weight: 700; margin-top: 40px; margin-bottom: 16px; color: var(--text); border-bottom: 2px solid var(--bg); padding-bottom: 8px; }
+  h3 { font-size: 19px; font-weight: 600; margin-top: 28px; margin-bottom: 10px; }
+  h4 { font-size: 16px; font-weight: 600; margin-top: 20px; margin-bottom: 8px; }
+  p { margin-bottom: 14px; font-size: 15px; line-height: 1.7; }
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+  blockquote {
+    border-left: 4px solid var(--accent); margin: 16px 0;
+    padding: 12px 16px; background: #f0f5ff; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    color: var(--text-secondary); font-style: italic;
+  }
+  blockquote p { margin-bottom: 0; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+  ul, ol { margin: 0 0 14px 24px; font-size: 15px; line-height: 1.7; }
+  li { margin-bottom: 8px; }
+  li ul, li ol { margin-top: 6px; margin-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th { background: var(--bg); font-weight: 600; text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--border); }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--bg); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .learning-objectives {
+    background: #f0f5ff; border-radius: var(--radius-sm); padding: 20px 24px;
+    margin-bottom: 24px; border-left: 4px solid var(--accent);
+  }
+  .learning-objectives h4 { margin-top: 0; color: var(--accent); }
+  .learning-objectives ul { margin-bottom: 0; }
+  .key-takeaways {
+    background: var(--bg); border-radius: var(--radius-sm); padding: 20px 24px;
+    margin-top: 32px;
+  }
+  .key-takeaways h4 { margin-top: 0; }
+  .key-takeaways ul { margin-bottom: 0; }
+  .nav-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 32px; padding-top: 24px; border-top: 2px solid var(--bg);
+  }
+  .nav-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 20px; border-radius: 980px; text-decoration: none;
+    font-size: 14px; font-weight: 600; transition: all 0.2s;
+  }
+  .nav-btn-next { background: var(--accent); color: #fff; }
+  .nav-btn-next:hover { background: var(--accent-hover); }
+  .nav-btn-prev { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+  .nav-btn-prev:hover { background: #e8e8ed; }
+  @media (max-width: 600px) {
+    body { padding: 12px 8px; }
+    .card { padding: 20px 16px; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 20px; }
+    table { font-size: 13px; display: block; overflow-x: auto; }
+    th, td { padding: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <a href="index.html" class="back-link">&larr; Back to Course</a>
+    <div class="module-label">Module 7</div>
+    <h1>Deploy Phase</h1>
+
+    <div class="learning-objectives">
+      <h4>What You Will Learn</h4>
+      <ul>
+        <li>Three levels of AI system complexity: Assistant, Agent, and Orchestration</li>
+        <li>Three orchestration patterns for coordinating AI components</li>
+        <li>The four pillars of deployment: readiness, rollout strategy, success definition, monitoring</li>
+        <li>Three rollout strategies and when to use each</li>
+        <li>Why you need both business metrics and AI metrics to define success</li>
+        <li>Production safety: red teaming, kill switches, take-down protocols</li>
+        <li>Four critical production considerations for multi-agent systems</li>
+      </ul>
+    </div>
+
+    <hr>
+
+    <h2>Three Levels of AI System Complexity</h2>
+
+    <p>Not all AI products are created equal. They range from simple single-step tools to complex multi-agent systems. Understanding these levels helps you choose the right architecture and set appropriate expectations for deployment complexity.</p>
+
+    <table>
+      <thead><tr><th>Level</th><th>What It Is</th><th>Example</th><th>Deployment Complexity</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Assistant</strong></td><td>Single-step: one input, one output. The user provides a prompt, the model generates a response. No multi-step reasoning or tool use.</td><td>Shopify AutoWrite: product name and details go in, description comes out.</td><td>Lowest. One model call, predictable behavior, bounded output.</td></tr>
+        <tr><td><strong>Agent</strong></td><td>Multi-step with autonomy and self-correction. The system can plan, execute multiple steps, evaluate its own output, and adjust its approach. It reasons about what needs to happen next.</td><td>A research agent that searches multiple databases, synthesizes findings, fact-checks its own work, and produces a comprehensive report.</td><td>Medium. Multiple model calls, state management, error recovery, higher token usage.</td></tr>
+        <tr><td><strong>Orchestration</strong></td><td>System of systems. Multiple AI components coordinated by a central controller. Each component has a specialized role, and the orchestrator routes tasks, manages handoffs, and synthesizes results.</td><td>Customer service triage that routes incoming queries to specialized agents (billing, technical support, returns) based on the nature of the request.</td><td>Highest. Multiple agents, routing logic, failure cascades, complex monitoring.</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Key distinction:</strong> &ldquo;An agent can reason about what needs to happen next.&rdquo; Assistants execute instructions. Agents plan and adapt. This distinction matters for deployment because agents and orchestrated systems have significantly more failure modes and monitoring requirements.</p>
+
+    <h2>Three Orchestration Patterns</h2>
+
+    <p>When building systems that coordinate multiple AI components, three architectural patterns emerge:</p>
+
+    <table>
+      <thead><tr><th>Pattern</th><th>How It Works</th><th>Best For</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Handoffs</strong></td><td>Sequential relay &mdash; each component completes its task and passes the result to the next component in a defined order. Like a factory assembly line.</td><td>Clear linear workflows where each step has a well-defined input and output. Example: extract data &rarr; validate data &rarr; generate report.</td></tr>
+        <tr><td><strong>Nested Calls</strong></td><td>A manager component delegates tasks to multiple sub-components in parallel, collects their results, and combines them. Like a manager assigning research tasks to team members.</td><td>Gathering information from multiple sources simultaneously. Example: search internal docs + search public web + query database &rarr; synthesize results.</td></tr>
+        <tr><td><strong>Manager Role</strong></td><td>A central agent strategically coordinates multiple specialists, making dynamic decisions about what to do next based on interim results. It does not just delegate &mdash; it actively strategizes.</td><td>Complex tasks requiring dynamic strategy adjustment. Example: a recruiting agent that adjusts search criteria if initial candidate pools are too small.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>The Four Pillars of Deploy</h2>
+
+    <h3>Pillar 1: Readiness</h3>
+
+    <p>Before any AI feature goes live, verify readiness across three dimensions:</p>
+    <ul>
+      <li><strong>Technical checklist</strong> &mdash; API scaling configured, rate limits set, fallback mechanisms tested, monitoring dashboards ready, logging enabled</li>
+      <li><strong>Support and legal sign-off</strong> &mdash; Support teams trained on AI-specific issues, legal review of generated content policies, compliance with relevant regulations</li>
+      <li><strong>Kill switch criteria defined</strong> &mdash; Specific, measurable thresholds that trigger automatic rollback. Define these <em>before</em> launch, not after a crisis. Example: &ldquo;If hallucination rate exceeds 10% over a 24-hour period, rollback automatically.&rdquo;</li>
+    </ul>
+
+    <h3>Pillar 2: Rollout Strategy</h3>
+
+    <table>
+      <thead><tr><th>Strategy</th><th>Risk Level</th><th>When to Use</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Pilot</strong></td><td>Low</td><td>When trust needs to be established. Low volume, select users, close monitoring. Use for high-stakes features (anything that takes autonomous actions) or new AI capabilities with limited eval data. Bind unknowns before scaling.</td></tr>
+        <tr><td><strong>Staged</strong></td><td>Medium</td><td>Gradual expansion: 10% &rarr; 50% &rarr; 100%. Each stage has defined success criteria that must be met before expanding. Controls blast radius &mdash; if something goes wrong, it affects a limited user base.</td></tr>
+        <tr><td><strong>Full Release</strong></td><td>High</td><td>All users at once. Only appropriate when you have rigorous eval results, comprehensive monitoring, proven rollback tools, and high confidence from pilot/staged testing. A summary button can ship directly; an agent that emails customers cannot.</td></tr>
+      </tbody>
+    </table>
+
+    <p>The choice of rollout strategy should match the risk profile of the feature. The higher the stakes (autonomous actions, financial transactions, customer communications), the more conservative the rollout should be.</p>
+
+    <h3>Pillar 3: Success Definition</h3>
+
+    <p>You need <strong>both</strong> business metrics and AI metrics. Neither alone is sufficient.</p>
+
+    <ul>
+      <li><strong>Business metrics</strong> &mdash; Adoption (are users using the AI feature?), retention (do they keep using it?), conversion (does it improve the business outcome?). These tell you whether the feature matters to users and the business.</li>
+      <li><strong>AI metrics</strong> &mdash; Accuracy, hallucination rate, latency, reliability, eval scores. These tell you whether the AI is performing at acceptable quality levels.</li>
+    </ul>
+
+    <p><strong>Business metrics without AI metrics hide quality problems.</strong> High adoption with a 20% hallucination rate means users are consuming inaccurate content at scale &mdash; a ticking time bomb.</p>
+
+    <p><strong>AI metrics without business metrics miss whether users actually care.</strong> Perfect accuracy on a feature nobody uses is wasted effort.</p>
+
+    <h3>Pillar 4: Monitoring &amp; Feedback</h3>
+
+    <p>AI products require ongoing monitoring that traditional software does not. Models can degrade, user patterns can shift, and edge cases emerge continuously.</p>
+
+    <ul>
+      <li><strong>User feedback mechanisms</strong> &mdash; Thumbs up/down on AI outputs generates labeled data for future improvements. Make it easy and unobtrusive.</li>
+      <li><strong>Automated alerts</strong> &mdash; Set thresholds for latency spikes, error rate increases, eval score drops, and unusual usage patterns. Alert on deviation, not just failure.</li>
+      <li><strong>Feedback ownership</strong> &mdash; Assign a specific person to read negative feedback regularly. Not a team. A person. Someone who develops intuition for patterns in user complaints.</li>
+      <li><strong>Scheduled reviews</strong> &mdash; Monthly prompt reviews and eval set updates. The world changes, user expectations evolve, and your AI must keep up.</li>
+    </ul>
+
+    <h2>Production Safety</h2>
+
+    <p>AI systems can fail in ways that traditional software cannot. Production safety requires proactive measures:</p>
+
+    <ul>
+      <li><strong>Red teaming</strong> &mdash; Deliberately try to break the model before the internet does. Test for prompt injection, harmful output generation, unusual usage patterns, and edge cases that could cause failures. Internal red teaming should be a pre-launch requirement for any AI feature.</li>
+      <li><strong>Take-down protocol</strong> &mdash; A documented procedure for handling rogue AI behavior. Who makes the call? How quickly can the feature be disabled? What is the communication plan? Who gets notified?</li>
+      <li><strong>Kill switch criteria</strong> &mdash; Predefined, measurable thresholds that trigger automatic rollback. Examples: &ldquo;If hallucination rate hits 10%, rollback.&rdquo; &ldquo;If latency exceeds 5 seconds for more than 5 minutes, switch to cached responses.&rdquo; &ldquo;If user complaints spike 3x above baseline, pause and investigate.&rdquo;</li>
+      <li><strong>Cascading failure planning</strong> &mdash; In multi-agent systems, one failing component can take down others. Plan for degraded operation modes where some agents are unavailable.</li>
+    </ul>
+
+    <h2>Four Critical Production Considerations for Multi-Agent Systems</h2>
+
+    <p>Multi-agent systems introduce complexity that single-agent systems do not have. These four considerations are essential for production readiness:</p>
+
+    <ol>
+      <li><strong>Error conditions</strong> &mdash; Cascading failures need fallback mechanisms. If the triage agent fails, no requests get routed &mdash; the entire system stops. Design fallback paths for every critical component.</li>
+      <li><strong>Outage scenarios</strong> &mdash; Plan for degraded operation when individual agents are slow or unavailable. Can the system function (even at reduced capacity) with one agent down? Two?</li>
+      <li><strong>Abuse vectors</strong> &mdash; Prompt injection attacks can propagate across agents. If a malicious input tricks one agent, can it influence others? Unauthorized access between agents must be prevented.</li>
+      <li><strong>Data collection &amp; monitoring</strong> &mdash; Track tokens per minute (TPM), requests per minute (RPM), interaction data between agents, and real-time performance metrics for each component individually and for the system as a whole.</li>
+    </ol>
+
+    <div class="key-takeaways">
+      <h4>Key Takeaways</h4>
+      <ul>
+        <li>Three levels of AI complexity: Assistant (single-step), Agent (multi-step with reasoning), Orchestration (system of systems)</li>
+        <li>Three orchestration patterns: Handoffs (sequential), Nested Calls (parallel delegation), Manager Role (strategic coordination)</li>
+        <li>Four pillars of deploy: Readiness, Rollout Strategy, Success Definition, Monitoring</li>
+        <li>Match rollout strategy to risk: Pilot for high-stakes, Staged for moderate risk, Full Release only with high confidence</li>
+        <li>You need both business metrics AND AI metrics &mdash; neither alone is sufficient</li>
+        <li>Red team your system before launch &mdash; try to break it before users (or bad actors) do</li>
+        <li>Define kill switch criteria before launch, not after a crisis</li>
+        <li>Multi-agent systems need fallback mechanisms, degraded operation planning, and abuse vector protection</li>
+      </ul>
+    </div>
+
+    <div class="nav-footer">
+      <a href="module-6.html" class="nav-btn nav-btn-prev">&larr; Module 6</a>
+      <a href="module-8.html" class="nav-btn nav-btn-next">Module 8: Agentic AI &rarr;</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

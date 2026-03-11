@@ -1,6 +1,6 @@
-# AI Product Management Crash Course
+# AI Product Management — Quick Reference
 
-> Condensed from the full AI PM Certification program (Modules 1-8)
+> This is the condensed quick-reference companion to the [full AI PM Course](index.html). For complete narrative content, worked examples, and the Shopify AutoWrite case study, start with the [course modules](index.html).
 
 ---
 

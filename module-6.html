@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 6: Develop Phase &mdash; AI PM Course</title>
+<style>
+  :root {
+    --bg: #f5f5f7; --surface: #ffffff; --text: #1d1d1f; --text-secondary: #6e6e73;
+    --accent: #0071e3; --accent-hover: #0077ED; --border: #d2d2d7;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: var(--bg); color: var(--text);
+    min-height: 100vh; display: flex; justify-content: center;
+    padding: 24px 16px; line-height: 1.6;
+  }
+  .container { width: 100%; max-width: 720px; }
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 32px; margin-bottom: 16px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 4px;
+    color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 500;
+    margin-bottom: 16px;
+  }
+  .back-link:hover { text-decoration: underline; }
+  .module-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 8px; }
+  h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+  h2 { font-size: 24px; font-weight: 700; margin-top: 40px; margin-bottom: 16px; color: var(--text); border-bottom: 2px solid var(--bg); padding-bottom: 8px; }
+  h3 { font-size: 19px; font-weight: 600; margin-top: 28px; margin-bottom: 10px; }
+  h4 { font-size: 16px; font-weight: 600; margin-top: 20px; margin-bottom: 8px; }
+  p { margin-bottom: 14px; font-size: 15px; line-height: 1.7; }
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+  blockquote {
+    border-left: 4px solid var(--accent); margin: 16px 0;
+    padding: 12px 16px; background: #f0f5ff; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    color: var(--text-secondary); font-style: italic;
+  }
+  blockquote p { margin-bottom: 0; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+  ul, ol { margin: 0 0 14px 24px; font-size: 15px; line-height: 1.7; }
+  li { margin-bottom: 8px; }
+  li ul, li ol { margin-top: 6px; margin-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th { background: var(--bg); font-weight: 600; text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--border); }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--bg); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .learning-objectives {
+    background: #f0f5ff; border-radius: var(--radius-sm); padding: 20px 24px;
+    margin-bottom: 24px; border-left: 4px solid var(--accent);
+  }
+  .learning-objectives h4 { margin-top: 0; color: var(--accent); }
+  .learning-objectives ul { margin-bottom: 0; }
+  .key-takeaways {
+    background: var(--bg); border-radius: var(--radius-sm); padding: 20px 24px;
+    margin-top: 32px;
+  }
+  .key-takeaways h4 { margin-top: 0; }
+  .key-takeaways ul { margin-bottom: 0; }
+  .nav-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 32px; padding-top: 24px; border-top: 2px solid var(--bg);
+  }
+  .nav-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 20px; border-radius: 980px; text-decoration: none;
+    font-size: 14px; font-weight: 600; transition: all 0.2s;
+  }
+  .nav-btn-next { background: var(--accent); color: #fff; }
+  .nav-btn-next:hover { background: var(--accent-hover); }
+  .nav-btn-prev { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+  .nav-btn-prev:hover { background: #e8e8ed; }
+  @media (max-width: 600px) {
+    body { padding: 12px 8px; }
+    .card { padding: 20px 16px; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 20px; }
+    table { font-size: 13px; display: block; overflow-x: auto; }
+    th, td { padding: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <a href="index.html" class="back-link">&larr; Back to Course</a>
+    <div class="module-label">Module 6</div>
+    <h1>Develop Phase</h1>
+
+    <div class="learning-objectives">
+      <h4>What You Will Learn</h4>
+      <ul>
+        <li>The escalation ladder: prompt engineering first, RAG second, fine-tuning last</li>
+        <li>Core prompt engineering techniques for optimizing LLM output</li>
+        <li>The Iron Triangle of AI: Cost, Speed, and Quality trade-offs</li>
+        <li>Why evals replace traditional QA for probabilistic systems</li>
+        <li>Two types of evaluation: graders (pass/fail) and scorers (numeric scales)</li>
+        <li>The LLM-as-Judge pattern for automated evaluation at scale</li>
+        <li>Eval categories: factuality, hallucination, tone, completeness, SEO</li>
+        <li>The prompt refinement loop and why error analysis is the most important step</li>
+      </ul>
+    </div>
+
+    <hr>
+
+    <h2>Start Simple, Escalate Deliberately</h2>
+
+    <p>When building AI features, there is a strong temptation to reach for the most sophisticated tools first. Resist this. The principle of escalation says you should start with the simplest approach and only add complexity when simpler methods are insufficient.</p>
+
+    <table>
+      <thead><tr><th>Technique</th><th>When to Use</th><th>Complexity</th><th>Cost</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Prompt Engineering</strong></td><td>Always start here. The prompt is your MVP. Many products ship with nothing more than well-crafted prompts.</td><td>Low</td><td>Low &mdash; no infrastructure beyond API calls</td></tr>
+        <tr><td><strong>RAG</strong></td><td>When the model needs knowledge beyond its training data. When you need current, proprietary, or domain-specific information.</td><td>Medium</td><td>Medium &mdash; requires vector database, embedding pipeline, retrieval infrastructure</td></tr>
+        <tr><td><strong>Fine-tuning</strong></td><td>When behavior needs to be deeply customized in ways that prompting and RAG cannot achieve. When you need the model to internalize a very specific style or reasoning pattern.</td><td>High</td><td>High &mdash; requires training data curation, compute, ongoing maintenance</td></tr>
+      </tbody>
+    </table>
+
+    <p>This escalation is not just about complexity &mdash; it is about debuggability. Prompts are easy to inspect, modify, and test. RAG adds a retrieval layer that can be evaluated independently. Fine-tuning creates a black box where behavior changes are hard to trace. Start where you can see what is happening.</p>
+
+    <h2>Prompt Engineering Techniques</h2>
+
+    <p>Prompt engineering is the art and science of crafting inputs that produce the best possible outputs from an LLM. These are your core techniques:</p>
+
+    <ul>
+      <li><strong>Clear role and directive definition</strong> &mdash; Tell the model exactly who it is and what it should do. &ldquo;You are a professional e-commerce copywriter specializing in product descriptions for fashion brands.&rdquo; Vague instructions produce vague results.</li>
+      <li><strong>Explicit constraints</strong> &mdash; State what to avoid, not just what to do. Word limits, format requirements, forbidden content, required elements. &ldquo;Do not exceed 75 words. Do not mention competitors. Always include the primary material.&rdquo;</li>
+      <li><strong>Few-shot examples</strong> &mdash; Show, do not tell. Provide 2-3 examples of ideal input-output pairs. The model learns the pattern from examples more reliably than from abstract instructions. This is one of the most powerful and underused techniques.</li>
+      <li><strong>Chain-of-thought prompting</strong> &mdash; For complex reasoning tasks, ask the model to think through the problem step by step before producing the final answer. This reduces errors on tasks that require multi-step logic.</li>
+      <li><strong>Temperature control</strong> &mdash; Temperature is a parameter that controls output randomness. Lower temperature (0.0-0.3) produces more focused, consistent, deterministic-feeling outputs. Higher temperature (0.7-1.0) produces more creative, varied, surprising outputs. For product descriptions, you might want moderate temperature (0.4-0.6) &mdash; creative enough to be interesting, consistent enough to be reliable.</li>
+    </ul>
+
+    <h2>The Iron Triangle of AI</h2>
+
+    <p><strong>Cost &times; Speed &times; Quality</strong> &mdash; You can optimize for two, but the third will suffer. This is a product decision, not just an engineering decision, and it is one of the most important trade-offs you will make.</p>
+
+    <ul>
+      <li><strong>Want cheap and fast?</strong> Quality drops. Use a smaller, cheaper model with minimal context. Responses are quick and inexpensive but less sophisticated.</li>
+      <li><strong>Want high quality and fast?</strong> Cost increases. Use the best model with extensive context and multiple inference passes. Great results, fast &mdash; but expensive at scale.</li>
+      <li><strong>Want high quality and cheap?</strong> Latency increases. Use a large model with careful prompt engineering and maybe batch processing. Quality is high and cost is managed, but users wait longer.</li>
+    </ul>
+
+    <p>Every AI product makes an Iron Triangle decision, whether explicitly or by default. The PM&rsquo;s job is to make this decision deliberately based on the product&rsquo;s priorities. A real-time customer support chatbot needs speed. A legal document analyzer needs quality. A bulk content generator needs cost efficiency.</p>
+
+    <h2>Evals as QA for AI</h2>
+
+    <p>Traditional software has unit tests. You write a test, define the expected output, and the test passes or fails deterministically. AI products cannot use this model because the same input does not guarantee the same output.</p>
+
+    <p><strong>Evals</strong> are the AI equivalent &mdash; systematic evaluation frameworks designed for probabilistic systems. They differ from traditional tests in three fundamental ways:</p>
+
+    <ul>
+      <li><strong>Same input does not guarantee same output.</strong> You cannot test once and be done. You need to test across many runs to understand the distribution of quality.</li>
+      <li><strong>You need evaluation ranges and quality thresholds, not pass/fail.</strong> Instead of &ldquo;the output must be X,&rdquo; you define &ldquo;the output must score above 4 out of 5 on tone consistency at least 85% of the time.&rdquo;</li>
+      <li><strong>You must test across many examples, not just one.</strong> A single test case tells you almost nothing about overall system quality. You need a diverse evaluation set covering typical cases, edge cases, and adversarial inputs.</li>
+    </ul>
+
+    <h3>Two Types of Evaluation</h3>
+
+    <table>
+      <thead><tr><th>Type</th><th>How It Works</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Graders</strong></td><td>Assign binary labels: pass or fail. The evaluator looks at the output and makes a yes/no determination against a specific criterion.</td><td>&ldquo;Is every claim in this description supported by the source product data?&rdquo; Pass = yes, all claims are supported. Fail = at least one unsupported claim.</td></tr>
+        <tr><td><strong>Scorers</strong></td><td>Assign numeric values on a scale (typically 1-5). The evaluator rates the output along a quality dimension with a defined rubric for each score level.</td><td>&ldquo;Rate the tone consistency of this description from 1-5.&rdquo; 1 = completely wrong tone. 3 = mostly consistent with occasional drift. 5 = perfectly matches brand voice. Threshold to pass: score of 3 or higher.</td></tr>
+      </tbody>
+    </table>
+
+    <p>Both types are needed. Graders catch binary failures (hallucination: yes or no). Scorers measure quality gradients (tone: how good). A comprehensive eval suite combines both.</p>
+
+    <h2>The LLM-as-Judge Pattern</h2>
+
+    <p>Manual human evaluation does not scale. If you have 10,000 product descriptions to evaluate, you cannot have humans review each one. The LLM-as-Judge pattern solves this by using a stronger model to evaluate the outputs of the model you are using in production.</p>
+
+    <p>The pattern: <strong>Smaller models generate; larger models evaluate.</strong> You might use GPT-4.1 Mini for generation (cheaper, faster) and GPT-4.1 or GPT-5 for evaluation (more capable, more expensive but only used for QA). The judge model receives the original input, the generated output, and a rubric, then scores the output.</p>
+
+    <p>This enables automated quality assessment at scale &mdash; you can evaluate thousands of outputs without human reviewers. It is not perfect (the judge model can also make mistakes), but it provides a cost-effective way to monitor quality continuously.</p>
+
+    <h2>Eval Categories</h2>
+
+    <p>What specifically should you evaluate? The categories depend on your product, but these are common for content generation products like Shopify AutoWrite:</p>
+
+    <table>
+      <thead><tr><th>Eval</th><th>What It Checks</th><th>Type</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Factuality</strong></td><td>Is every claim in the output supported by the input data? No made-up specifications, no invented features.</td><td>Grader (pass/fail)</td></tr>
+        <tr><td><strong>Hallucination</strong></td><td>Does the output describe features, properties, or benefits that do not exist in the source data?</td><td>Grader (pass/fail)</td></tr>
+        <tr><td><strong>Tone Match</strong></td><td>Does the output match the specified brand voice? Is it consistent with the style guidelines?</td><td>Scorer (1-5 scale)</td></tr>
+        <tr><td><strong>Completeness</strong></td><td>Are all required attributes mentioned? Does it cover the key features, material, and use case?</td><td>Scorer (1-5 scale)</td></tr>
+        <tr><td><strong>SEO Readiness</strong></td><td>Are relevant keywords naturally integrated? Is the description search-engine friendly?</td><td>Scorer (1-5 scale)</td></tr>
+      </tbody>
+    </table>
+
+    <h2>The Prompt Refinement Loop</h2>
+
+    <p>Building an AI feature is not a one-shot process. It is an iterative loop of generation, evaluation, analysis, and improvement. The loop has six steps:</p>
+
+    <ol>
+      <li><strong>Generate outputs</strong> with your chosen model and current prompt</li>
+      <li><strong>Evaluate</strong> with a stronger model (LLM-as-Judge) or human reviewers against your rubric</li>
+      <li><strong>Analyze failures</strong> &mdash; <strong>This is the most important step.</strong> Do not just count failures. Understand <em>why</em> they failed. What patterns emerge? What types of input cause problems? What specific aspects of the prompt are insufficient?</li>
+      <li><strong>Update prompts</strong> based on the failure patterns you identified</li>
+      <li><strong>Re-evaluate</strong> and measure whether the changes improved results</li>
+      <li><strong>Repeat</strong> until quality meets your thresholds</li>
+    </ol>
+
+    <h3>Real Example from the Course</h3>
+
+    <p>The power of error analysis is best illustrated by a concrete example from the Shopify AutoWrite development:</p>
+
+    <p><strong>Initial state:</strong> The prompt scored 34% on the factuality eval. More than two-thirds of generated descriptions contained unsupported claims.</p>
+
+    <p><strong>Error analysis revealed:</strong> The prompt instructed the model to &ldquo;focus on silhouette and fit.&rdquo; But the product spec sheets contained no silhouette data. The model, following instructions to discuss silhouette, <em>invented</em> silhouette descriptions &mdash; classic hallucination triggered by a prompt that asked for information that did not exist in the source data.</p>
+
+    <p><strong>The fix:</strong> Adding a single constraint to the prompt: <strong>&ldquo;Do not invent or infer any features not explicitly provided in the product data.&rdquo;</strong></p>
+
+    <p><strong>Result:</strong> Factuality improved from 34% to 71% &mdash; a 2x improvement from one prompt change.</p>
+
+    <p>This example demonstrates why error analysis is the most important step. Without understanding <em>why</em> factuality was low, you might have tried switching models, adding more examples, or restructuring the entire prompt. The actual fix was a single sentence. But finding it required looking at the failures, identifying the pattern, and tracing the root cause back to a mismatch between prompt instructions and available data.</p>
+
+    <div class="key-takeaways">
+      <h4>Key Takeaways</h4>
+      <ul>
+        <li>Start with prompt engineering (your MVP), escalate to RAG, fine-tune only as a last resort</li>
+        <li>Key prompt techniques: clear directives, explicit constraints, few-shot examples, chain-of-thought, temperature control</li>
+        <li>The Iron Triangle: Cost x Speed x Quality &mdash; you optimize two, the third suffers. This is a PM decision.</li>
+        <li>Evals replace traditional QA for probabilistic systems &mdash; use ranges and thresholds, not pass/fail</li>
+        <li>Two eval types: graders (binary pass/fail) and scorers (numeric 1-5 scale)</li>
+        <li>LLM-as-Judge: smaller models generate, larger models evaluate &mdash; enables automated quality at scale</li>
+        <li>Error analysis is the most important step in the refinement loop &mdash; understand why before fixing how</li>
+        <li>One well-targeted prompt change can produce dramatic quality improvements (34% to 71% factuality)</li>
+      </ul>
+    </div>
+
+    <div class="nav-footer">
+      <a href="module-5.html" class="nav-btn nav-btn-prev">&larr; Module 5</a>
+      <a href="module-7.html" class="nav-btn nav-btn-next">Module 7: Deploy Phase &rarr;</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

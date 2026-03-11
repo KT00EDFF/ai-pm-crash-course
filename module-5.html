@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 5: Design Phase &mdash; AI PM Course</title>
+<style>
+  :root {
+    --bg: #f5f5f7; --surface: #ffffff; --text: #1d1d1f; --text-secondary: #6e6e73;
+    --accent: #0071e3; --accent-hover: #0077ED; --border: #d2d2d7;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: var(--bg); color: var(--text);
+    min-height: 100vh; display: flex; justify-content: center;
+    padding: 24px 16px; line-height: 1.6;
+  }
+  .container { width: 100%; max-width: 720px; }
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 32px; margin-bottom: 16px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 4px;
+    color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 500;
+    margin-bottom: 16px;
+  }
+  .back-link:hover { text-decoration: underline; }
+  .module-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 8px; }
+  h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+  h2 { font-size: 24px; font-weight: 700; margin-top: 40px; margin-bottom: 16px; color: var(--text); border-bottom: 2px solid var(--bg); padding-bottom: 8px; }
+  h3 { font-size: 19px; font-weight: 600; margin-top: 28px; margin-bottom: 10px; }
+  h4 { font-size: 16px; font-weight: 600; margin-top: 20px; margin-bottom: 8px; }
+  p { margin-bottom: 14px; font-size: 15px; line-height: 1.7; }
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+  blockquote {
+    border-left: 4px solid var(--accent); margin: 16px 0;
+    padding: 12px 16px; background: #f0f5ff; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    color: var(--text-secondary); font-style: italic;
+  }
+  blockquote p { margin-bottom: 0; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+  ul, ol { margin: 0 0 14px 24px; font-size: 15px; line-height: 1.7; }
+  li { margin-bottom: 8px; }
+  li ul, li ol { margin-top: 6px; margin-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th { background: var(--bg); font-weight: 600; text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--border); }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--bg); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .learning-objectives {
+    background: #f0f5ff; border-radius: var(--radius-sm); padding: 20px 24px;
+    margin-bottom: 24px; border-left: 4px solid var(--accent);
+  }
+  .learning-objectives h4 { margin-top: 0; color: var(--accent); }
+  .learning-objectives ul { margin-bottom: 0; }
+  .key-takeaways {
+    background: var(--bg); border-radius: var(--radius-sm); padding: 20px 24px;
+    margin-top: 32px;
+  }
+  .key-takeaways h4 { margin-top: 0; }
+  .key-takeaways ul { margin-bottom: 0; }
+  .nav-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 32px; padding-top: 24px; border-top: 2px solid var(--bg);
+  }
+  .nav-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 20px; border-radius: 980px; text-decoration: none;
+    font-size: 14px; font-weight: 600; transition: all 0.2s;
+  }
+  .nav-btn-next { background: var(--accent); color: #fff; }
+  .nav-btn-next:hover { background: var(--accent-hover); }
+  .nav-btn-prev { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+  .nav-btn-prev:hover { background: #e8e8ed; }
+  @media (max-width: 600px) {
+    body { padding: 12px 8px; }
+    .card { padding: 20px 16px; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 20px; }
+    table { font-size: 13px; display: block; overflow-x: auto; }
+    th, td { padding: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <a href="index.html" class="back-link">&larr; Back to Course</a>
+    <div class="module-label">Module 5</div>
+    <h1>Design Phase</h1>
+
+    <div class="learning-objectives">
+      <h4>What You Will Learn</h4>
+      <ul>
+        <li>Why AI design requires designing two things simultaneously: the container and the brain</li>
+        <li>The Overton Window concept for constraining AI behavior</li>
+        <li>The Three P Framework for AI feature design decisions</li>
+        <li>Golden rules of AI UX that every AI product must follow</li>
+        <li>How to design for error in probabilistic systems</li>
+        <li>The data hierarchy model for organizing information across prompt layers</li>
+        <li>Prompt anatomy: the 7 components of an effective prompt</li>
+      </ul>
+    </div>
+
+    <hr>
+
+    <h2>Design Means Two Things in AI</h2>
+
+    <p>In traditional product design, you design one thing: the user experience. Screens, flows, interactions, visual hierarchy. In AI product design, you are designing <strong>two things simultaneously</strong>:</p>
+
+    <ol>
+      <li><strong>The container</strong> &mdash; The user experience: UI components, interaction flows, screen layouts, feedback mechanisms. This is what the user sees and touches.</li>
+      <li><strong>The brain</strong> &mdash; The intelligence behavior: prompts, constraints, knowledge configuration, output formatting. This is what the AI does behind the scenes.</li>
+    </ol>
+
+    <p>Both must work together. A beautiful UI with poorly configured AI delivers a frustrating experience. A perfectly tuned AI behind a confusing interface goes unused. The design phase is where these two dimensions are aligned.</p>
+
+    <p>For Shopify AutoWrite, the container includes the form where merchants enter product details, the &ldquo;Generate&rdquo; button, the output display area, and the edit/regenerate controls. The brain includes the system prompt that defines tone and format, the data injection for product details, the constraints that prevent hallucination, and the output structure.</p>
+
+    <h2>The Overton Window for AI</h2>
+
+    <p>The Overton Window is a concept borrowed from political science. In the original context, it describes the range of ideas the public will accept. In AI product design, it defines <strong>what your AI should do vs. what it can do</strong>.</p>
+
+    <p>An LLM can generate virtually anything &mdash; poetry, code, legal advice, medical diagnoses, offensive content. Just because it <em>can</em> does not mean it <em>should</em>. Your job as a PM is to deliberately constrain the solution space.</p>
+
+    <p>For Shopify AutoWrite, the LLM could theoretically:</p>
+    <ul>
+      <li>Write product descriptions (inside the window &mdash; this is the core use case)</li>
+      <li>Generate pricing recommendations (outside the window &mdash; too high-stakes for AI alone)</li>
+      <li>Create competitor comparisons (outside the window &mdash; risk of inaccuracy and legal issues)</li>
+      <li>Write customer reviews (outside the window &mdash; deceptive and unethical)</li>
+    </ul>
+
+    <p>Defining your Overton Window is a product strategy decision. It determines your system prompt constraints, your guardrails, and your evaluation criteria. Everything inside the window must work well. Everything outside the window must be explicitly prevented.</p>
+
+    <h2>The Three P Framework</h2>
+
+    <p>Once you know what your AI will do (Overton Window), the Three P Framework guides how it appears in the product:</p>
+
+    <table>
+      <thead><tr><th>Principle</th><th>Question</th><th>Design Decision</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Prioritization</strong></td><td>Which AI features matter most?</td><td>Not every AI capability deserves equal prominence. Rank by user value and technical readiness. Ship the highest-value, most reliable features first.</td></tr>
+        <tr><td><strong>Placement</strong></td><td>Where in the UX does AI appear?</td><td>AI can be embedded in existing flows (inline), presented as a dedicated mode, or offered as an optional enhancement. The placement should match user intent and workflow.</td></tr>
+        <tr><td><strong>Prominence</strong></td><td>How visible/dominant is the AI interaction?</td><td>Should AI be the primary experience (chat-first interface) or a subtle enhancement (auto-suggest)? Higher prominence requires higher confidence in quality.</td></tr>
+      </tbody>
+    </table>
+
+    <p>For Shopify AutoWrite, the prioritization puts description generation first (highest value, most reliable). The placement is inline within the product creation flow (not a separate AI page). The prominence is medium &mdash; it is clearly available and encouraged, but the merchant retains full control to write manually.</p>
+
+    <h2>Golden Rules of AI UX</h2>
+
+    <p>These rules apply to every AI product, regardless of domain or use case. They are non-negotiable design principles:</p>
+
+    <ul>
+      <li><strong>Never force users to accept AI output as final truth.</strong> AI output is a starting point, not an endpoint. Users must always have the ability to review, edit, reject, or override. Treating AI output as authoritative is both a UX failure and a liability risk.</li>
+      <li><strong>Always offer control and ability to edit.</strong> Users need to feel they are in charge. Provide clear mechanisms for editing, regenerating, or reverting to manual input. The AI is a tool that serves the user, not a replacement for the user.</li>
+      <li><strong>Design for wait/latency.</strong> AI responses take time &mdash; often 1-5 seconds or more. Do not leave users staring at a blank screen. Show meaningful status indicators: &ldquo;Reading your product details...&rdquo; &ldquo;Writing description...&rdquo; &ldquo;Checking quality...&rdquo; Progressive disclosure of status reduces perceived wait time.</li>
+      <li><strong>Show explainability.</strong> When possible, help users understand why the AI produced a particular output. Confidence indicators, source citations, and transparency about the AI&rsquo;s reasoning build trust and help users evaluate the output critically.</li>
+    </ul>
+
+    <h2>Design for Error</h2>
+
+    <p>AI <em>will</em> be wrong some percentage of the time. This is not a bug to fix; it is a fundamental characteristic of probabilistic systems. Your design must account for it.</p>
+
+    <h3>The Human Review Loop</h3>
+    <p>The most effective pattern for handling AI error is a tiered human review loop with four options:</p>
+    <ol>
+      <li><strong>Approve</strong> &mdash; The output is good as-is. Publish or use it directly.</li>
+      <li><strong>Suggest Edits</strong> &mdash; The output is close but needs minor adjustments. The user makes targeted changes.</li>
+      <li><strong>Regenerate</strong> &mdash; The output missed the mark. Generate a new version with the same (or modified) input.</li>
+      <li><strong>Manual Fallback</strong> &mdash; The AI approach is not working for this case. Fall back to manual creation.</li>
+    </ol>
+
+    <p>This tiered approach is powerful because each option also generates <strong>RLHF signals</strong>. When users approve, you learn what good output looks like. When they edit, you learn what needs to change. When they regenerate, you learn the output was unacceptable. When they fall back to manual, you learn the AI failed entirely. These signals are data that can improve the system over time.</p>
+
+    <h3>Clear Escalation Paths</h3>
+    <p>When AI fails, users need to know what to do. Design clear paths: try again with different input, contact support, switch to manual mode. Never leave users stuck with a bad AI output and no recourse.</p>
+
+    <h2>The Data Hierarchy Model</h2>
+
+    <p>AI products typically work with multiple layers of data, each with different scope and persistence. Understanding this hierarchy helps you design the right prompt architecture:</p>
+
+    <table>
+      <thead><tr><th>Data Type</th><th>Scope</th><th>Where It Goes</th><th>Example (Shopify AutoWrite)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Catalog-wide</strong></td><td>Applies to all outputs for this brand/account</td><td>System prompt (fixed, persistent)</td><td>Brand voice (&ldquo;playful and confident&rdquo;), target audience (&ldquo;eco-conscious millennials&rdquo;), style guidelines</td></tr>
+        <tr><td><strong>Per-product</strong></td><td>Specific to the individual item being processed</td><td>User prompt (dynamic, per-request)</td><td>Product name, material, dimensions, features, price point</td></tr>
+        <tr><td><strong>User-configurable</strong></td><td>Preferences that the user can adjust</td><td>Parameter overrides</td><td>Tone preference (formal/casual), description length (short/medium/long), emphasis areas</td></tr>
+      </tbody>
+    </table>
+
+    <p>This hierarchy ensures that fixed brand-level information is not repeated per request (saving tokens and ensuring consistency), while dynamic product information is injected fresh each time (ensuring accuracy). User-configurable settings give merchants control without requiring them to understand prompt engineering.</p>
+
+    <h2>Prompt Anatomy: 7 Components</h2>
+
+    <p>An effective prompt is not a single block of text &mdash; it is a structured composition of distinct components, each serving a specific purpose. Understanding these components helps you design prompts systematically rather than through trial and error.</p>
+
+    <ol>
+      <li><strong>Voice &amp; Style</strong> &mdash; The brand DNA. Fixed across all outputs. Defines how the AI &ldquo;sounds.&rdquo; Example: &ldquo;Write in a warm, confident tone that speaks directly to the customer. Use second person (you/your). Avoid jargon.&rdquo;</li>
+      <li><strong>Opening</strong> &mdash; How the output should begin. First impressions matter. Example: &ldquo;Start with a compelling hook that highlights the product&rsquo;s primary benefit. Do not start with the product name.&rdquo;</li>
+      <li><strong>Feature Highlights</strong> &mdash; What to emphasize in the output. Example: &ldquo;Prioritize the top 3 features. Lead with the most unique differentiator.&rdquo;</li>
+      <li><strong>Sensory/Contextual</strong> &mdash; Details that help the customer visualize using the product. This is particularly powerful for reducing returns in e-commerce. Example: &ldquo;Include how the product feels, looks, or performs in real use.&rdquo;</li>
+      <li><strong>Format</strong> &mdash; Structure, length, and style of the output. Example: &ldquo;Generate 50-75 words. Use 2-3 sentences. Do not use bullet points.&rdquo;</li>
+      <li><strong>Constraints</strong> &mdash; Anti-hallucination and safety rules. Example: &ldquo;Only mention features explicitly provided in the product data. Do not invent or infer any features. Do not make claims about durability or safety unless specified.&rdquo;</li>
+      <li><strong>Available Information</strong> &mdash; The variables that will be injected per request. Example: &ldquo;You will receive: product_name, category, material, key_features[], price, target_audience.&rdquo;</li>
+    </ol>
+
+    <p>Each component can be tuned independently. If descriptions are too long, adjust Format. If they are hallucinating features, tighten Constraints. If the tone is wrong, revise Voice &amp; Style. This modular approach makes prompt iteration systematic rather than guesswork.</p>
+
+    <div class="key-takeaways">
+      <h4>Key Takeaways</h4>
+      <ul>
+        <li>AI design requires designing both the container (UX) and the brain (intelligence behavior) simultaneously</li>
+        <li>The Overton Window defines what AI should do vs. what it can do &mdash; constrain deliberately</li>
+        <li>Three P Framework: Prioritization (what matters most), Placement (where AI appears), Prominence (how visible)</li>
+        <li>Golden rules: never force acceptance, always offer control, design for latency, show explainability</li>
+        <li>Design for error with human review loops: Approve, Suggest Edits, Regenerate, Manual Fallback</li>
+        <li>User edits serve as RLHF signals for continuous system improvement</li>
+        <li>Organize data across three layers: catalog-wide (system prompt), per-product (user prompt), user-configurable (overrides)</li>
+        <li>Prompts have 7 components that can be tuned independently for systematic iteration</li>
+      </ul>
+    </div>
+
+    <div class="nav-footer">
+      <a href="module-4.html" class="nav-btn nav-btn-prev">&larr; Module 4</a>
+      <a href="module-6.html" class="nav-btn nav-btn-next">Module 6: Develop Phase &rarr;</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>
