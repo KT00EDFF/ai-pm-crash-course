@@ -224,6 +224,28 @@
       <li><strong>Indexing</strong> &mdash; Organize the embeddings in a vector database optimized for fast similarity search. When a user asks a question, their question is also embedded, and the system finds the chunks whose vectors are most similar.</li>
     </ol>
 
+    <h4>Concrete Example: Ingesting a PDF</h4>
+    <p>Imagine you have a 15-page PDF called "How to Build a Weather Widget." Here is what happens at each step:</p>
+
+    <p><strong>Parsing:</strong> A PDF is a visual layout container, not clean text &mdash; it stores instructions like "draw this character at position x,y." A parser (e.g., PyMuPDF, pdfplumber) extracts the actual words and metadata (page numbers, headings, tables), turning a visual document into plain text a program can work with.</p>
+
+    <p><strong>Chunking:</strong> You can't throw 15 pages at an AI and say "search this." The model works better with smaller, focused pieces. A common approach: split by sections or by a fixed token count (300&ndash;500 tokens) with <em>overlap</em> so you don't cut a thought in half. The overlap means the last sentence of one chunk also appears at the start of the next &mdash; so questions spanning two chunks don't lose context at the boundary.</p>
+
+    <p><strong>Embedding:</strong> An embedding model (e.g., OpenAI's <code>text-embedding-3-small</code> or open-source <code>all-MiniLM-L6-v2</code>) reads each chunk and converts it into a <strong>vector</strong> &mdash; a list of numbers (often 1,536 dimensions) that encodes the <em>meaning</em> of the text, not just keywords. So "setting up your dev environment" and "installing prerequisites" produce similar vectors even though they share no words. This is what enables <strong>semantic search</strong>.</p>
+
+    <p><strong>Indexing:</strong> All vectors are stored in a <strong>vector database</strong> (Pinecone, Weaviate, Chroma, pgvector, etc.). Each entry contains the vector, the original chunk text, and metadata (page number, section title, source filename).</p>
+
+    <h4>How It Works at Query Time</h4>
+    <p>When a user asks a question (e.g., "What do I do if the weather API gives me a rate limit error?"):</p>
+    <ol>
+      <li>The question is <strong>embedded</strong> into a vector using the same embedding model</li>
+      <li>The vector database performs a <strong>nearest-neighbor search</strong> to find stored chunks whose vectors are closest to the question's vector</li>
+      <li>The highest-scoring chunks (e.g., the error-handling section) are retrieved</li>
+      <li>Those chunks are passed to the LLM as context along with the question</li>
+      <li>The LLM generates an answer <strong>grounded in the actual document content</strong></li>
+    </ol>
+    <blockquote><p><strong>The one-line summary:</strong> Parse (extract text) &rarr; Chunk (break into pieces) &rarr; Embed (convert to meaning-vectors) &rarr; Index (store for search). At query time, embed the question and find the closest matches. That's RAG.</p></blockquote>
+
     <h3>Chunking Strategies</h3>
 
     <p>Chunking is one of the most impactful engineering decisions in a RAG system, and PMs should understand the trade-offs:</p>

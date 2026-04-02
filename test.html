@@ -248,6 +248,30 @@ choices:["Embedding first, then Parsing, followed by Indexing, and finally Chunk
 explanation:"The RAG ingestion pipeline follows four steps: Parsing (convert documents to text), Chunking (break into pieces), Embedding (convert to vectors), and Indexing (organize for fast retrieval).",
 studyHint:"Review Module 2's RAG Ingestion Pipeline section."},
 
+{id:"M2M5",lesson:2,topic:"AI Product Stack",difficulty:2,
+question:"Why is the parsing step necessary when ingesting a PDF into a RAG pipeline?",
+choices:["PDFs are already clean text and parsing is optional","PDFs store visual layout instructions (character positions), not clean text, so a parser must extract the actual words","Parsing converts text into vectors","Parsing splits the document into chunks","Parsing encrypts the document for security"],correctIndex:1,
+explanation:"A PDF is a container for visual layout -- it stores instructions like 'draw this character at position x,y' rather than clean text. A parser (e.g., PyMuPDF, pdfplumber) extracts the actual words, headings, and metadata so downstream steps can work with plain text.",
+studyHint:"Review the concrete RAG pipeline example in Module 2."},
+
+{id:"M2M6",lesson:2,topic:"AI Product Stack",difficulty:2,
+question:"What is the primary purpose of overlapping chunks in a RAG chunking strategy?",
+choices:["To reduce storage costs","To increase embedding speed","To preserve context for questions that span the boundary between two chunks","To make chunks exactly equal in size","To encrypt sensitive data across boundaries"],correctIndex:2,
+explanation:"Overlap means the last sentence of one chunk also appears at the start of the next. This ensures that if a user's question relates to content spanning two chunks, the relevant context isn't lost at the boundary.",
+studyHint:"Review the chunking step in the RAG pipeline walkthrough in Module 2."},
+
+{id:"M2M7",lesson:2,topic:"AI Product Stack",difficulty:2,
+question:"What makes embedding vectors different from keyword search?",
+choices:["Vectors are just keyword frequency counts","Vectors encode semantic meaning, so 'setting up your dev environment' and 'installing prerequisites' produce similar vectors even though they share no words","Vectors only work with exact word matches","Embedding vectors are shorter than keyword indexes","Vectors cannot handle synonyms"],correctIndex:1,
+explanation:"Embedding models convert text into numerical vectors that capture meaning, not just keywords. This enables semantic search -- finding results by meaning rather than exact word matching. Two phrases with completely different words but similar meaning will have similar vectors.",
+studyHint:"Review the embedding step in the RAG pipeline walkthrough in Module 2."},
+
+{id:"M2H3",lesson:2,topic:"AI Product Stack",difficulty:3,
+question:"At query time in a RAG system, what sequence of operations occurs to answer a user's question?",
+choices:["The question is chunked, then indexed, then the LLM answers from memory","The question is embedded into a vector, nearest-neighbor search finds the closest stored chunks, those chunks are passed to the LLM as context, and the LLM generates a grounded answer","The LLM searches its training data directly for the answer","The question is parsed from PDF format, then embedded","The vector database generates the answer directly without an LLM"],correctIndex:1,
+explanation:"At query time: (1) the question is embedded into a vector using the same model that embedded the chunks, (2) the vector database performs nearest-neighbor search to find the most semantically similar chunks, (3) those chunks are passed to the LLM as context along with the question, and (4) the LLM generates an answer grounded in the retrieved content.",
+studyHint:"Review the 'How It Works at Query Time' section in Module 2."},
+
 // ============ MODULE 3: BUILDING LLM PRODUCTS ============
 {id:"M3E1",lesson:3,topic:"Building LLM Products",difficulty:1,
 question:"What are the four phases of the Four D Method?",
